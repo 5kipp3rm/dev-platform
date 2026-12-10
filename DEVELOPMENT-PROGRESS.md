@@ -170,3 +170,8 @@ Baseline: actual v8.15 archive. Added catalog drift validation and native instal
 
 ## v8.19 runner preparation
 Added manual private-main runner workflow, three mise validation profiles and JSON step outcomes. See RUNNER-SETUP.md. Native runner execution and live acceptance pending.
+
+
+### Windows portability fixes — 2026-12-10
+
+CI run 48533059882 reported two Windows unit failures: backup fsync on a read-only descriptor and native path separators in coverage inventory. The backup now opens the validated temporary archive in read/write binary mode for fsync before publication; inventory paths use POSIX separators on every host. Existing regression tests cover both behaviors. Fresh Windows and WSL validation is pending; no acceptance gate is claimed passed by this change.
