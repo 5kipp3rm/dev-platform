@@ -28,7 +28,7 @@ def backup(folder, db):
         digest = checksum(tmp)
         history = folder / (str(time.time_ns()) + '.dump')
         from database.publication import publish
-        with tmp.open("rb") as stream:
+        with tmp.open("r+b") as stream:
             os.fsync(stream.fileno())
         tmp.replace(history)
         history.with_suffix(".sha256").write_text(digest)
