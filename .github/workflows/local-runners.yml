@@ -1,36 +1,59 @@
+
 name: Trusted local validation
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: dev-platform-local-runners
   cancel-in-progress: false
+
 jobs:
   validate:
     if: github.event.repository.private && github.ref == 'refs/heads/main'
+
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: windows
-            labels: '["self-hosted","Windows","X64","dev-platform"]'
+            labels: '["windows-latest"]'
             profile: unit
+
           - name: wsl
             labels: '["self-hosted","Linux","X64","wsl2","dev-platform"]'
             profile: quality
+
     runs-on: ${{ fromJSON(matrix.labels) }}
     timeout-minutes: 90
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
+          clean: true
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Install mise on Windows
+        if: matrix.name == 'windows'
+        uses: jdx/mise-action@v2
+        with:
+          install: false
+
       - name: Install tools
         run: mise trust && mise install
+
       - name: Validate
         run: mise run ci:local:${{ matrix.profile }}
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload validation results
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: validation-${{ matrix.name }}-${{ github.sha }}
