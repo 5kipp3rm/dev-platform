@@ -1,0 +1,2 @@
+["ci:local:integration"]
+run = "python .mise/scripts/ci/local_validation.py integration"

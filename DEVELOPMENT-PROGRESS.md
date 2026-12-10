@@ -175,3 +175,7 @@ Added manual private-main runner workflow, three mise validation profiles and JS
 ### Windows portability fixes — 2026-12-10
 
 CI run 48533059882 reported two Windows unit failures: backup fsync on a read-only descriptor and native path separators in coverage inventory. The backup now opens the validated temporary archive in read/write binary mode for fsync before publication; inventory paths use POSIX separators on every host. Existing regression tests cover both behaviors. Fresh Windows and WSL validation is pending; no acceptance gate is claimed passed by this change.
+
+
+### Dedicated WSL runners
+Trusted validation uses parallel quality and integration matrix jobs with dedicated labels `quality` and `integration`. Both require `wsl2,dev-platform`. Integration executes `ci:local:integration` (install, prepare, build, image scan, integration tests). Source-only checkout does not provision a live project; live acceptance remains pending. Separate workspaces are required; shared Docker resources must be isolated before live provisioning. Fresh CI evidence pending.

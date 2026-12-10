@@ -20,3 +20,14 @@ def test_missing_executable(tmp_path):
     def missing(*a, **k):
         raise FileNotFoundError()
     assert execute('unit', tmp_path, missing) == 1
+
+
+def test_integration_profile(tmp_path):
+    calls = []
+
+    def runner(args, **kwargs):
+        calls.append(args[-1])
+        return SimpleNamespace(returncode=0)
+
+    assert execute("integration", tmp_path, runner) == 0
+    assert calls == ["ci:install", "ci:prepare", "ci:build", "ci:scan-images", "test:integration"]

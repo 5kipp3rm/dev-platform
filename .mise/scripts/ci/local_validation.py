@@ -10,6 +10,7 @@ from pathlib import Path
 PROFILES = {
     'unit': ('test:install', 'test:unit'),
     'quality': ('ci:install', 'ci:checks'),
+    'integration': ('ci:install', 'ci:prepare', 'ci:build', 'ci:scan-images', 'test:integration'),
     'full': ('ci:install', 'ci:checks', 'ci:prepare', 'ci:build', 'ci:scan-images', 'test:integration'),
 }
 

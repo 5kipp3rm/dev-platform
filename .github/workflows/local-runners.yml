@@ -22,9 +22,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: wsl
-            labels: '["self-hosted","Linux","X64","wsl2","dev-platform"]'
+          - name: quality
+            labels: '["self-hosted","Linux","X64","wsl2","dev-platform","quality"]'
             profile: quality
+          - name: integration
+            labels: '["self-hosted","Linux","X64","wsl2","dev-platform","integration"]'
+            profile: integration
 
     runs-on: ${{ fromJSON(matrix.labels) }}
     timeout-minutes: 90
@@ -39,35 +42,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install mise on Windows
-        if: matrix.name == 'windows'
-        shell: pwsh
-        env:
-          MISE_VERSION: "2026.12.6"
-          MISE_INSTALL_MODIFY_PATH: "0"
-        run: |
-          $ErrorActionPreference = "Stop"
-
-          Invoke-RestMethod https://mise.run/powershell |
-            Invoke-Expression
-
-          $miseBin = Join-Path $HOME ".local\bin"
-          $miseExe = Join-Path $miseBin "mise.exe"
-
-          if (-not (Test-Path $miseExe)) {
-            throw "Mise installation failed: $miseExe not found"
-          }
-
-          $miseBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-
-          & $miseExe --version
-
-          if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-          }
-
       - name: Verify mise on WSL
-        if: matrix.name == 'wsl'
         shell: bash
         run: |
           set -euo pipefail
@@ -108,6 +83,7 @@ jobs:
           name: validation-${{ matrix.name }}-${{ github.sha }}
           path: |
             reports/local-validation/summary.json
+            reports/integration.xml
             reports/unit.xml
             reports/coverage.xml
             reports/coverage-tests.xml
