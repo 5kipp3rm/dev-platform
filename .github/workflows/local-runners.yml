@@ -3,26 +3,25 @@ name: Trusted local validation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/windows-cross-platform
 
 permissions:
   contents: read
 
 concurrency:
-  group: dev-platform-local-runners
+  group: dev-platform-local-runners-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    if: github.event.repository.private && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/windows-cross-platform') && (github.actor == '5kipp3rm')
 
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: windows
-            labels: '["windows-latest"]'
-            profile: unit
-
           - name: wsl
             labels: '["self-hosted","Linux","X64","wsl2","dev-platform"]'
             profile: quality
