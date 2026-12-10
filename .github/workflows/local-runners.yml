@@ -32,7 +32,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         env:
           GIT_DEFAULT_HASH: sha256
         with:
@@ -42,18 +42,68 @@ jobs:
 
       - name: Install mise on Windows
         if: matrix.name == 'windows'
-        uses: jdx/mise-action@v2
-        with:
-          install: false
+        shell: pwsh
+        env:
+          MISE_VERSION: "2026.12.6"
+          MISE_INSTALL_MODIFY_PATH: "0"
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          Invoke-RestMethod https://mise.run/powershell |
+            Invoke-Expression
+
+          $miseBin = Join-Path $HOME ".local\bin"
+          $miseExe = Join-Path $miseBin "mise.exe"
+
+          if (-not (Test-Path $miseExe)) {
+            throw "Mise installation failed: $miseExe not found"
+          }
+
+          $miseBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+          & $miseExe --version
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Verify mise on WSL
+        if: matrix.name == 'wsl'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! command -v mise >/dev/null 2>&1; then
+            if [ -x "$HOME/.local/bin/mise" ]; then
+              echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+              "$HOME/.local/bin/mise" --version
+            else
+              echo "::error::Mise is not installed on the WSL runner"
+              exit 1
+            fi
+          else
+            mise --version
+          fi
+
+      - name: Verify runner environment
+        run: |
+          git --version
+          git rev-parse --show-object-format
+          mise --version
 
       - name: Install tools
-        run: mise trust && mise install
+        run: |
+          mise trust
+          mise install
+
+      - name: List installed tools
+        run: mise ls
 
       - name: Validate
         run: mise run ci:local:${{ matrix.profile }}
 
       - name: Upload validation results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: validation-${{ matrix.name }}-${{ github.sha }}
@@ -63,3 +113,4 @@ jobs:
             reports/coverage.xml
             reports/coverage-tests.xml
           if-no-files-found: warn
+          retention-days: 14
