@@ -1,0 +1,5 @@
+["stop"]
+description = "Serialized stop operation"
+run = "python .mise/scripts/lifecycle/operation.py stop"
+["stop".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"cluster:stop\"]]"

@@ -1,0 +1,3 @@
+["tools:install"]
+description = "Validate and install pinned tools using native mise"
+run = "python .mise/scripts/project/tool_validation.py --native"

@@ -1,0 +1,3 @@
+["database:backup"]
+description = "database backup"
+run = "python .mise/scripts/database/backup.py"

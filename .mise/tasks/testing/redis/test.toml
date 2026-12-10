@@ -1,0 +1,3 @@
+["test:redis"]
+description = "test redis"
+run = ["mise run test:redis:connection", "mise run test:redis:operations"]

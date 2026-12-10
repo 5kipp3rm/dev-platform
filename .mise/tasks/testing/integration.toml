@@ -1,0 +1,3 @@
+["test:integration"]
+description = "Run integration tests"
+run = "python .mise/scripts/testing/integration.py"

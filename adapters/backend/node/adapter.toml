@@ -1,0 +1,4 @@
+[adapter]
+name = "node"
+type = "backend"
+api_version = 1

@@ -1,0 +1,8 @@
+[adapter]
+name = "redis"
+type = "cache"
+api_version = 1
+
+[container]
+image = "redis:7"
+port = 6379

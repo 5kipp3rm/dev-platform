@@ -1,0 +1,2 @@
+["test:coverage-diff"]
+run = "python .mise/scripts/testing/coverage_diff.py"

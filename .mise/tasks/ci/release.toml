@@ -1,0 +1,2 @@
+["ci:release"]
+run = ["mise run ci:pipeline", "mise run release:verify", "mise run ci:package"]

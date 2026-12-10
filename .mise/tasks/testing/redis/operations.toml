@@ -1,0 +1,3 @@
+["test:redis:operations"]
+description = "test redis operations"
+run = "python .mise/scripts/testing/redis/operations.py"

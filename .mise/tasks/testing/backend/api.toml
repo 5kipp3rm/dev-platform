@@ -1,0 +1,3 @@
+["test:backend:api"]
+description = "test backend api"
+run = "python .mise/scripts/testing/backend/api.py"

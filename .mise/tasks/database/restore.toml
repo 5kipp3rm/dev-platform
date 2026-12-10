@@ -1,0 +1,3 @@
+["database:restore"]
+description = "database restore"
+run = "python .mise/scripts/database/restore.py"

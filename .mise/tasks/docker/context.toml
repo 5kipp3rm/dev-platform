@@ -1,0 +1,3 @@
+["docker:context"]
+description = "docker context"
+run = "python .mise/scripts/docker/context.py"

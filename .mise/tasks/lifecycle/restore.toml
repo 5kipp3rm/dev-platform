@@ -1,0 +1,5 @@
+["restore"]
+description = "Serialized restore operation"
+run = "python .mise/scripts/lifecycle/operation.py restore"
+["restore".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"database:restore\"], [\"mise\", \"run\", \"verify\"]]"

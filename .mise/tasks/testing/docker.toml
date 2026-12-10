@@ -1,0 +1,3 @@
+["test:docker"]
+description = "test docker"
+run = "python .mise/scripts/testing/docker/check.py"

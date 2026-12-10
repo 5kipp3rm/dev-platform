@@ -1,0 +1,3 @@
+["bootstrap"]
+description = "bootstrap"
+run = ["mise run system:detect", "mise run system:install", "mise run docker:install", "mise run system:validate", "mise run docker:start"]

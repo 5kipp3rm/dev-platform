@@ -1,0 +1,3 @@
+["debug"]
+description = "debug"
+run = ["mise run dev"]

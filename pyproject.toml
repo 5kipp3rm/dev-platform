@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = ["integration: requires a running selected service"]
+[tool.coverage.run]
+branch = true
+source = [".mise/scripts"]
+relative_files = true
+[tool.coverage.report]
+show_missing = true

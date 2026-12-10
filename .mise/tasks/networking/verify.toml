@@ -1,0 +1,3 @@
+["networking:verify"]
+description = "networking verify"
+run = ["mise run backend:verify", "mise run frontend:verify", "mise run integrations:verify"]

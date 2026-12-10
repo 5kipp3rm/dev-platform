@@ -1,0 +1,3 @@
+["verify"]
+description = "verify"
+run = ["mise run cluster:verify", "mise run database:verify", "mise run networking:verify", "mise run security:verify"]

@@ -1,0 +1,5 @@
+["backup"]
+description = "Serialized backup operation"
+run = "python .mise/scripts/lifecycle/operation.py backup"
+["backup".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"database:backup\"]]"

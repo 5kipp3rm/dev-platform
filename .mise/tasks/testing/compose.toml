@@ -1,0 +1,3 @@
+["test:compose"]
+description = "test compose"
+run = "python .mise/scripts/testing/compose/check.py"

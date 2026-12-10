@@ -1,0 +1,3 @@
+["mobile:ios:create"]
+description = "mobile ios create"
+run = "python .mise/scripts/mobile/ios/create.py"

@@ -1,0 +1,2 @@
+["ci:build"]
+run = "python .mise/scripts/ci/build.py"

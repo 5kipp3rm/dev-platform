@@ -1,0 +1,2 @@
+["quality:gate"]
+run = ["mise run quality:format", "mise run quality:lint", "mise run quality:typecheck", "mise run test:coverage", "mise run test:coverage-branch", "mise run test:coverage-critical", "mise run test:coverage-modules", "mise run test:coverage-diff", "mise run quality:review", "mise run security:sast", "mise run security:dependencies", "mise run security:secrets-scan", "mise run security:iac-scan", "mise run security:sbom", "mise run test"]

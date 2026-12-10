@@ -1,0 +1,2 @@
+["ci:pipeline"]
+run = ["mise run ci:install", "mise run ci:prepare", "python .mise/scripts/ci/checks.py ci:checks ci:build ci:scan-images"]

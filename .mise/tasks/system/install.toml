@@ -1,0 +1,3 @@
+["system:install"]
+description = "system install"
+run = "python .mise/scripts/system/install.py"

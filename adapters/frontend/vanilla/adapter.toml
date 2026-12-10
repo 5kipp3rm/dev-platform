@@ -1,0 +1,4 @@
+[adapter]
+name = "vanilla"
+type = "frontend"
+api_version = 1

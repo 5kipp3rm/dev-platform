@@ -1,0 +1,3 @@
+["test:security"]
+description = "test security"
+run = "python .mise/scripts/testing/security/check.py"

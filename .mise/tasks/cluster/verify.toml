@@ -1,0 +1,3 @@
+["cluster:verify"]
+description = "cluster verify"
+run = "python .mise/scripts/cluster/verify.py"

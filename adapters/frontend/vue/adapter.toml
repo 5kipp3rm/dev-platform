@@ -1,0 +1,4 @@
+[adapter]
+name = "vue"
+type = "frontend"
+api_version = 1

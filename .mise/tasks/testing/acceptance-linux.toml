@@ -1,0 +1,3 @@
+["test:platform:linux"]
+description = "test:platform:linux"
+run = "python .mise/scripts/testing/acceptance_linux.py"

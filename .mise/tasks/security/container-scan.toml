@@ -1,0 +1,3 @@
+["security:container-scan"]
+description = "security:container-scan"
+run = "python .mise/scripts/security/container_scan.py"

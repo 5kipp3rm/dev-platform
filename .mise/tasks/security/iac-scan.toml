@@ -1,0 +1,3 @@
+["security:iac-scan"]
+description = "security:iac-scan"
+run = "python .mise/scripts/security/iac_scan.py"

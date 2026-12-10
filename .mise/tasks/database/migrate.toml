@@ -1,0 +1,3 @@
+["database:migrate"]
+description = "database migrate"
+run = "python .mise/scripts/database/migrate.py"

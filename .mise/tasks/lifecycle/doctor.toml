@@ -1,0 +1,3 @@
+["doctor"]
+description = "Collect safe environment diagnostics"
+run = "python .mise/scripts/lifecycle/doctor.py"

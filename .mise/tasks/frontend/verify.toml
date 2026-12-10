@@ -1,0 +1,3 @@
+["frontend:verify"]
+description = "frontend verify"
+run = "python .mise/scripts/frontend/verify.py"

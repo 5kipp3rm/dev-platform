@@ -1,0 +1,5 @@
+["snapshot"]
+description = "Serialized snapshot operation"
+run = "python .mise/scripts/lifecycle/operation.py snapshot"
+["snapshot".env]
+DEV_PLATFORM_STEPS = "[[\"python\", \".mise/scripts/lifecycle/snapshot.py\"]]"

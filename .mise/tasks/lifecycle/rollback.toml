@@ -1,0 +1,5 @@
+["rollback"]
+description = "Serialized rollback operation"
+run = "python .mise/scripts/lifecycle/operation.py rollback"
+["rollback".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"database:restore\"], [\"mise\", \"run\", \"verify\"]]"

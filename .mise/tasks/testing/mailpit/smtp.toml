@@ -1,0 +1,3 @@
+["test:mailpit:smtp"]
+description = "test mailpit smtp"
+run = "python .mise/scripts/testing/mailpit/smtp.py"

@@ -1,0 +1,3 @@
+["service:plan"]
+description = "Preview service dependency order (read-only)"
+run = "python .mise/scripts/services/plan.py"

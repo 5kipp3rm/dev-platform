@@ -1,0 +1,3 @@
+["security:dependencies"]
+description = "security:dependencies"
+run = "python .mise/scripts/security/dependencies.py"

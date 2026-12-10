@@ -1,0 +1,3 @@
+["frontend:generate"]
+description = "frontend generate"
+run = "python .mise/scripts/frontend/generate.py"

@@ -1,0 +1,3 @@
+["system:detect"]
+description = "system detect"
+run = "python .mise/scripts/system/detect.py"

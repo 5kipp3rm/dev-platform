@@ -1,0 +1,2 @@
+["quality:review"]
+run = "python .mise/scripts/quality/review.py"

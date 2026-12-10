@@ -1,0 +1,5 @@
+["destroy"]
+description = "Serialized destroy operation"
+run = "python .mise/scripts/lifecycle/operation.py destroy"
+["destroy".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"database:backup\"], [\"mise\", \"run\", \"cluster:destroy\"]]"

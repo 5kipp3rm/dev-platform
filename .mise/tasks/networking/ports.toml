@@ -1,0 +1,3 @@
+["networking:ports"]
+description = "networking ports"
+run = "python .mise/scripts/networking/ports.py"

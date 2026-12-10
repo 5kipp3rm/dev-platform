@@ -1,0 +1,3 @@
+["backend:build"]
+description = "backend build"
+run = "python .mise/scripts/backend/build.py"

@@ -1,0 +1,3 @@
+["plan"]
+description = "plan"
+run = "python .mise/scripts/lifecycle/plan.py"

@@ -1,0 +1,3 @@
+["test:database:migrations"]
+description = "test database migrations"
+run = "python .mise/scripts/testing/database/migrations.py"

@@ -1,0 +1,4 @@
+[adapter]
+name = "python"
+type = "backend"
+api_version = 1

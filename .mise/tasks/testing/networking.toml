@@ -1,0 +1,3 @@
+["test:networking"]
+description = "test networking"
+run = "python .mise/scripts/testing/networking/check.py"

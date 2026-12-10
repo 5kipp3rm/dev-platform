@@ -1,0 +1,3 @@
+["quality:format"]
+description = "quality:format"
+run = "python .mise/scripts/quality/format.py"

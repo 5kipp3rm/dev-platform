@@ -1,0 +1,3 @@
+["service:add"]
+description = "Manage desired service definitions (no live changes)"
+run = "python .mise/scripts/services/configure.py add"

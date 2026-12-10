@@ -1,0 +1,3 @@
+["database:seed"]
+description = "database seed"
+run = "python .mise/scripts/database/seed.py"

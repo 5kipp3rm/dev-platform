@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "timeout_seconds": 15,
+  "coverage_minimum": 85,
+  "services": {
+    "backend": {
+      "path": "/health",
+      "offset": 0
+    },
+    "frontend": {
+      "path": "/",
+      "offset": 1
+    },
+    "mail": {
+      "path": "/api/v1/messages",
+      "offset": 2
+    }
+  },
+  "branch_minimum": 80,
+  "critical_minimum": 95,
+  "diff_minimum": 90
+}

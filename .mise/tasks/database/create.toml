@@ -1,0 +1,3 @@
+["database:create"]
+description = "database create"
+run = "python .mise/scripts/database/create.py"

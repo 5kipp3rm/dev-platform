@@ -1,0 +1,3 @@
+["test:mailpit"]
+description = "test mailpit"
+run = ["mise run test:mailpit:smtp", "mise run test:mailpit:api"]

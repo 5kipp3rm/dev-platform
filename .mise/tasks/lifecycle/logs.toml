@@ -1,0 +1,3 @@
+["logs"]
+description = "logs"
+run = "python .mise/scripts/lifecycle/logs.py"

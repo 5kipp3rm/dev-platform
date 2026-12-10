@@ -1,0 +1,5 @@
+["restart"]
+description = "Serialized restart operation"
+run = "python .mise/scripts/lifecycle/operation.py restart"
+["restart".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"cluster:stop\"], [\"mise\", \"run\", \"cluster:start\"], [\"mise\", \"run\", \"verify\"]]"

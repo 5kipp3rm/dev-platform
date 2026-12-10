@@ -1,0 +1,3 @@
+["system:validate"]
+description = "system validate"
+run = "python .mise/scripts/system/validate.py"

@@ -1,0 +1,3 @@
+["test:coverage-branch"]
+description = "test:coverage-branch"
+run = "python .mise/scripts/testing/coverage_branch.py"

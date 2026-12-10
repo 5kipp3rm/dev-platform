@@ -1,0 +1,3 @@
+["ios"]
+description = "ios"
+run = ["mise run mobile:ios:install", "mise run mobile:ios:create", "mise run mobile:ios:start"]

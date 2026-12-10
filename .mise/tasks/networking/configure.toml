@@ -1,0 +1,3 @@
+["networking:configure"]
+description = "networking configure"
+run = "python .mise/scripts/networking/configure.py"

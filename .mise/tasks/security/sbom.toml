@@ -1,0 +1,3 @@
+["security:sbom"]
+description = "security:sbom"
+run = "python .mise/scripts/security/sbom.py"

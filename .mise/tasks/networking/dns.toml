@@ -1,0 +1,3 @@
+["networking:dns"]
+description = "networking dns"
+run = "python .mise/scripts/networking/dns.py"

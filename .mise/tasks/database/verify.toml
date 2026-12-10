@@ -1,0 +1,3 @@
+["database:verify"]
+description = "database verify"
+run = "python .mise/scripts/database/verify.py"

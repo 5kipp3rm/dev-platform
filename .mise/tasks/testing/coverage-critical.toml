@@ -1,0 +1,3 @@
+["test:coverage-critical"]
+description = "test:coverage-critical"
+run = "python .mise/scripts/testing/coverage_critical.py"

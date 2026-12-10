@@ -1,0 +1,3 @@
+["test:mobile:coverage"]
+description = "test mobile coverage"
+run = "python .mise/scripts/testing/mobile/coverage.py"

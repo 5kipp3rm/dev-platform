@@ -1,0 +1,4 @@
+[adapter]
+name = "react"
+type = "frontend"
+api_version = 1

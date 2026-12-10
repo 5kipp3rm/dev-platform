@@ -1,0 +1,2 @@
+["ci:local:quality"]
+run = "python .mise/scripts/ci/local_validation.py quality"

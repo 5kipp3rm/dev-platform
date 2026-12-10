@@ -1,0 +1,3 @@
+["cluster:stop"]
+description = "cluster stop"
+run = "python .mise/scripts/cluster/stop.py"

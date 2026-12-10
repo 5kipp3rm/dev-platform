@@ -1,0 +1,4 @@
+[adapter]
+name = "go"
+type = "backend"
+api_version = 1

@@ -1,0 +1,3 @@
+["system:permissions"]
+description = "system permissions"
+run = "python .mise/scripts/system/permissions.py"

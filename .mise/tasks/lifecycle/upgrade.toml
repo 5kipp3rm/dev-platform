@@ -1,0 +1,5 @@
+["upgrade"]
+description = "Serialized upgrade operation"
+run = "python .mise/scripts/lifecycle/operation.py upgrade"
+["upgrade".env]
+DEV_PLATFORM_STEPS = "[[\"python\", \".mise/scripts/lifecycle/upgrade.py\"]]"

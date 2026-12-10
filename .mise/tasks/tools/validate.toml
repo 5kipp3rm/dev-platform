@@ -1,0 +1,3 @@
+["tools:validate"]
+description = "Validate generated tool pins against the catalog"
+run = "python .mise/scripts/project/tool_validation.py"

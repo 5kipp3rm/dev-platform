@@ -1,0 +1,3 @@
+["test:frontend"]
+description = "test frontend"
+run = ["mise run test:frontend:unit", "mise run test:frontend:integration", "mise run test:frontend:coverage", "mise run test:frontend:e2e"]

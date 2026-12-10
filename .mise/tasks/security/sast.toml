@@ -1,0 +1,3 @@
+["security:sast"]
+description = "security:sast"
+run = "python .mise/scripts/security/sast.py"

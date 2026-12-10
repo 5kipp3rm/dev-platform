@@ -1,0 +1,3 @@
+["test:database"]
+description = "test database"
+run = ["mise run test:database:connection", "mise run test:database:migrations", "mise run test:database:crud", "mise run test:database:backup"]

@@ -1,0 +1,3 @@
+["service:render"]
+description = "Preview declarative container resources"
+run = "python .mise/scripts/services/render.py"

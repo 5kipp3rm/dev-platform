@@ -1,0 +1,4 @@
+[adapter]
+name = "expo"
+type = "mobile"
+api_version = 1

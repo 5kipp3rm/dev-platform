@@ -1,0 +1,3 @@
+["test:database:crud"]
+description = "test database crud"
+run = "python .mise/scripts/testing/database/crud.py"

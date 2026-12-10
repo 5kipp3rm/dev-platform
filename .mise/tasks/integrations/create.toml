@@ -1,0 +1,3 @@
+["integrations:create"]
+description = "integrations create"
+run = "python .mise/scripts/integrations/create.py"

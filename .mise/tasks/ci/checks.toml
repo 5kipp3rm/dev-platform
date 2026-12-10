@@ -1,0 +1,2 @@
+["ci:checks"]
+run = "python .mise/scripts/ci/checks.py quality:format quality:lint quality:typecheck quality:complexity test:coverage test:coverage-branch test:coverage-critical test:coverage-modules test:coverage-diff quality:review security:sast security:dependencies security:secrets-scan security:iac-scan security:sbom"

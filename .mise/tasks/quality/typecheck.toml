@@ -1,0 +1,3 @@
+["quality:typecheck"]
+description = "quality:typecheck"
+run = "python .mise/scripts/quality/typecheck.py"

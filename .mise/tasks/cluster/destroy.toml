@@ -1,0 +1,3 @@
+["cluster:destroy"]
+description = "cluster destroy"
+run = "python .mise/scripts/cluster/destroy.py"

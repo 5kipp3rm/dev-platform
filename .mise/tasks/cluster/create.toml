@@ -1,0 +1,3 @@
+["cluster:create"]
+description = "cluster create"
+run = "python .mise/scripts/cluster/create.py"

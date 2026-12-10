@@ -1,0 +1,3 @@
+["quality:lint"]
+description = "quality:lint"
+run = "python .mise/scripts/quality/lint.py"

@@ -1,0 +1,3 @@
+["test:kubernetes"]
+description = "test:kubernetes"
+run = "python .mise/scripts/testing/kubernetes.py"

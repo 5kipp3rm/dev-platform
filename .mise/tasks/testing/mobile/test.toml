@@ -1,0 +1,3 @@
+["test:mobile"]
+description = "test mobile"
+run = ["mise run test:mobile:android", "mise run test:mobile:ios", "mise run test:mobile:unit", "mise run test:mobile:coverage", "mise run test:mobile:connectivity"]

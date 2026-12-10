@@ -1,0 +1,14 @@
+from service_common import *
+
+def frontend_integration(): probes.frontend(*live())
+
+
+def frontend_unit(): native('frontend')
+
+
+def frontend_coverage(): native('frontend',True)
+
+
+def frontend_e2e():
+ p,s=live(); command('npm','run','e2e',cwd=ROOT/'frontend')
+

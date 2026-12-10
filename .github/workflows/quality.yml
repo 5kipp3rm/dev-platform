@@ -1,0 +1,55 @@
+name: Mise CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      CI_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v2
+      - run: mise run ci:pipeline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-reports
+          path: reports/
+  platform-unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run test:install
+      - run: mise run test:unit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-${{ matrix.os }}
+          path: reports/
+  generated-tool-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            execution: linux
+            provider: docker-engine
+          - os: windows-latest
+            execution: windows
+            provider: docker-desktop
+          - os: macos-latest
+            execution: macos
+            provider: docker-desktop
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise exec -- python .mise/scripts/project/ci_smoke.py ${{ matrix.execution }} ${{ matrix.provider }}

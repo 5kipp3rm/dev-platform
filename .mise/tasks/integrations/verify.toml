@@ -1,0 +1,3 @@
+["integrations:verify"]
+description = "integrations verify"
+run = "python .mise/scripts/integrations/verify.py"

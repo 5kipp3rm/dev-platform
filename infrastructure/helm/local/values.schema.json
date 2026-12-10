@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "component": {
+      "type": "string"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "apiVersion",
+            "kind",
+            "metadata"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "components",
+    "component"
+  ]
+}

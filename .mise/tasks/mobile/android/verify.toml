@@ -1,0 +1,3 @@
+["mobile:android:verify"]
+description = "mobile android verify"
+run = "python .mise/scripts/mobile/android/verify.py"

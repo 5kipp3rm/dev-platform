@@ -1,0 +1,3 @@
+["quality:complexity"]
+description = "quality:complexity"
+run = "python .mise/scripts/quality/complexity.py"

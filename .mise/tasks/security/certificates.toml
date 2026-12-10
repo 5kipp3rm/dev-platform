@@ -1,0 +1,3 @@
+["security:certificates"]
+description = "security certificates"
+run = "python .mise/scripts/security/certificates.py"

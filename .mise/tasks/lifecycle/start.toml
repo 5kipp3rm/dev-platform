@@ -1,0 +1,5 @@
+["start"]
+description = "Serialized start operation"
+run = "python .mise/scripts/lifecycle/operation.py start"
+["start".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"cluster:start\"], [\"mise\", \"run\", \"verify\"]]"

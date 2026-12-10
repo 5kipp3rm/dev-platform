@@ -1,0 +1,13 @@
+[adapter]
+name = "postgres"
+type = "database"
+api_version = 1
+
+[container]
+image = "postgres:16"
+port = 5432
+mount = "/var/lib/postgresql/data"
+[container.environment]
+POSTGRES_USER = "dev"
+POSTGRES_PASSWORD = "local-only"
+POSTGRES_DB = "dev"

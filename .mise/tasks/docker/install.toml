@@ -1,0 +1,3 @@
+["docker:install"]
+description = "docker install"
+run = "python .mise/scripts/docker/install.py"

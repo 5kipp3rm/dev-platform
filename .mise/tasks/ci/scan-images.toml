@@ -1,0 +1,2 @@
+["ci:scan-images"]
+run = "python .mise/scripts/ci/scan_images.py"

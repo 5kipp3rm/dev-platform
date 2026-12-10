@@ -1,0 +1,8 @@
+[adapter]
+name = "mailpit"
+type = "integration"
+api_version = 1
+
+[container]
+image = "axllent/mailpit:v1.21"
+port = 8025

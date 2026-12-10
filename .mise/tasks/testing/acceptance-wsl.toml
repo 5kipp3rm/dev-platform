@@ -1,0 +1,3 @@
+["test:platform:wsl"]
+description = "test:platform:wsl"
+run = "python .mise/scripts/testing/acceptance_wsl.py"

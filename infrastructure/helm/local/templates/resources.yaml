@@ -1,0 +1,8 @@
+{{- range $name, $objects := .Values.components }}
+{{- if or (eq $.Values.component "") (eq $.Values.component $name) }}
+{{- range $objects }}
+---
+{{ toYaml . }}
+{{- end }}
+{{- end }}
+{{- end }}

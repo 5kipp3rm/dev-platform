@@ -1,0 +1,3 @@
+["backend:dev"]
+description = "backend dev"
+run = "mise run dev"

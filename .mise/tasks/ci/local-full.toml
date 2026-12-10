@@ -1,0 +1,2 @@
+["ci:local:full"]
+run = "python .mise/scripts/ci/local_validation.py full"

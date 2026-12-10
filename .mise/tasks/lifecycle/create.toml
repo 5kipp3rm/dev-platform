@@ -1,0 +1,5 @@
+["create"]
+description = "Serialized create operation"
+run = "python .mise/scripts/lifecycle/operation.py create"
+["create".env]
+DEV_PLATFORM_STEPS = "[[\"mise\", \"run\", \"system:detect\"], [\"mise\", \"run\", \"docker:start\"], [\"mise\", \"run\", \"doctor\"], [\"mise\", \"run\", \"plan\"], [\"mise\", \"run\", \"cluster:create\"], [\"mise\", \"run\", \"networking:configure\"], [\"mise\", \"run\", \"database:create\"], [\"mise\", \"run\", \"database:migrate\"], [\"mise\", \"run\", \"database:seed\"], [\"mise\", \"run\", \"integrations:create\"], [\"mise\", \"run\", \"backend:build\"], [\"mise\", \"run\", \"backend:deploy\"], [\"mise\", \"run\", \"frontend:build\"], [\"mise\", \"run\", \"frontend:deploy\"], [\"mise\", \"run\", \"verify\"]]"
