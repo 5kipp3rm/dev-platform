@@ -11,7 +11,7 @@ sys.path.insert(
 from common import *
 
 if C.get("mobile") in ("ios", "both"):
-    if "ios" == "ios" and sys.platform != "darwin":
+    if sys.platform != "darwin":
         raise RuntimeError("Xcode requires macOS")
     if not shutil.which("xcrun"):
         raise RuntimeError("Install host SDK first")

@@ -11,8 +11,6 @@ sys.path.insert(
 from common import *
 
 if C.get("mobile") in ("android", "both"):
-    if "android" == "ios" and sys.platform != "darwin":
-        raise RuntimeError("Xcode requires macOS")
     if not shutil.which("adb"):
         raise RuntimeError("Install host SDK first")
     run("npm", "install", cwd=R / "mobile")
