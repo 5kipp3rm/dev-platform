@@ -21,6 +21,7 @@ ignore = [
     "PERF102",
     "C408",
     "SIM117",
+    "I001",
 ]
 
 [tool.mypy]
