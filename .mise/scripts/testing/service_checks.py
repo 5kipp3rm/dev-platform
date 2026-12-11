@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from testing.backend.checks import *
 from testing.frontend.checks import *
 from testing.database.checks import *

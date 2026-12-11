@@ -8,3 +8,12 @@ source = [".mise/scripts"]
 relative_files = true
 [tool.coverage.report]
 show_missing = true
+
+[tool.ruff.lint]
+ignore = ["F403", "F405", "E741", "E402"]
+
+[tool.mypy]
+mypy_path = ".mise/scripts"
+explicit_package_bases = true
+ignore_missing_imports = true
+
