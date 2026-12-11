@@ -1,8 +1,8 @@
-import os
-import sys
 import json
-import subprocess
+import os
 import pathlib
+import subprocess
+import sys
 import time
 import urllib.request
 

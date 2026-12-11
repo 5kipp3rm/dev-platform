@@ -1,5 +1,6 @@
-from .test_checks import load
 import json
+
+from .test_checks import load
 
 
 def test_selected_images(tmp_path):

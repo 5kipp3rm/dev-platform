@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 def snapshot(root, local, run):
-    from database.publication import resolve
     from database.backup import checksum
+    from database.publication import resolve
 
     run("mise", "run", "database:backup")
     parent = local / "snapshots"
@@ -41,6 +41,6 @@ if __name__ == "__main__":
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from common import R, L, run
+    from common import L, R, run
 
     snapshot(R, L, run)

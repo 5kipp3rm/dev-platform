@@ -1,11 +1,11 @@
 """Fail closed on missing Python coverage, including untracked source files."""
 
 import os
-import subprocess
-import re
 import pathlib
-import xml.etree.ElementTree as ET
+import re
+import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 
 def changed_lines(diff):

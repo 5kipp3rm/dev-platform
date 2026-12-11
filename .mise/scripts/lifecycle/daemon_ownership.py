@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+
 from lifecycle.ownership import identity
 
 LABEL = "io.dev-platform.owner"

@@ -1,7 +1,7 @@
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
-import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".mise/scripts/ci"))
 from local_validation import execute

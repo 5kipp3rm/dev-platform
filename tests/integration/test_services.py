@@ -1,5 +1,5 @@
-import pytest
 import probes
+import pytest
 from config import ROOT, load, selected
 
 pytestmark = pytest.mark.integration

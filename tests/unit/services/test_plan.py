@@ -1,7 +1,8 @@
 import json
-from pathlib import Path
-from services.plan import main
 import shutil
+from pathlib import Path
+
+from services.plan import main
 
 
 def test_plan_read_only(tmp_path, capsys):

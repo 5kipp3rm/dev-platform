@@ -10,4 +10,14 @@ sys.path.insert(
 from common import *
 
 if "postgres" in services():
-    db("psql", "-U", "dev", "-d", "dev", "-v", "ON_ERROR_STOP=1", "-c", "SELECT 1")
+    db(
+        "psql",
+        "-U",
+        "dev",
+        "-d",
+        "dev",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-c",
+        "SELECT 1",
+    )

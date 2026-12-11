@@ -16,11 +16,16 @@ def detect():
     return (
         "windows"
         if s == "Windows"
-        else "macos"
-        if s == "Darwin"
-        else "wsl"
-        if "microsoft" in platform.release().lower() or os.getenv("WSL_DISTRO_NAME")
-        else "linux"
+        else (
+            "macos"
+            if s == "Darwin"
+            else (
+                "wsl"
+                if "microsoft" in platform.release().lower()
+                or os.getenv("WSL_DISTRO_NAME")
+                else "linux"
+            )
+        )
     )
 
 
@@ -28,7 +33,9 @@ def select(choose, containerized=True):
     host = detect()
     choices = ["windows", "wsl"] if host in ("windows", "wsl") else [host]
     execution = choose(
-        "Execution environment (detected: " + host + ")", choices, choices.index(host)
+        "Execution environment (detected: " + host + ")",
+        choices,
+        choices.index(host),
     )
     provider = (
         choose("Container runtime", OPTIONS[execution]) if containerized else "none"

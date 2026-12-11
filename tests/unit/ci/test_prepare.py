@@ -1,5 +1,7 @@
 import json
+
 import pytest
+
 from .test_checks import load
 
 

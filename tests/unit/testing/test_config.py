@@ -1,5 +1,5 @@
 import pytest
-from config import load, selected, endpoint
+from config import endpoint, load, selected
 
 
 def test_load(tmp_path):

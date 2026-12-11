@@ -89,7 +89,8 @@ def install(root, c):
         x = 'import message from "./message.cjs";\n' + x.replace(
             repr(label), "message()"
         ).replace(">Local mobile development<", ">{message()}<").replace(
-            "template:'<h1>Local development</h1>'", "template:'<h1>'+message()+'</h1>'"
+            "template:'<h1>Local development</h1>'",
+            "template:'<h1>'+message()+'</h1>'",
         )
         p.write_text(x)
     if c["frontend"] != "none":

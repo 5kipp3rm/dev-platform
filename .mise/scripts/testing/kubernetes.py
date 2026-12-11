@@ -1,4 +1,4 @@
-from service_common import live, command, ROOT
+from service_common import ROOT, command, live
 
 if __name__ == "__main__":
     project, _ = live()

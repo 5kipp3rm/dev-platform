@@ -4,11 +4,12 @@ import argparse
 import contextlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-import tomllib
 import tempfile
+from pathlib import Path
+
+import tomllib
 
 OPERATIONS = (
     "create",
@@ -144,7 +145,12 @@ def main():
     options, args = parser.parse_known_args()
     try:
         execute(Path(__file__).resolve().parents[3], options.operation, args)
-    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
+    except (
+        RuntimeError,
+        ValueError,
+        OSError,
+        subprocess.SubprocessError,
+    ) as exc:
         print(f"Operation failed: {exc}", file=sys.stderr)
         return 1
     return 0

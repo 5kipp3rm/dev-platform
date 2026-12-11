@@ -1,5 +1,6 @@
-from .test_coverage import load
 import pytest
+
+from .test_coverage import load
 
 
 def test_branch_gate(tmp_path):
@@ -25,11 +26,33 @@ def test_unknown_mode(tmp_path):
         load("coverage_policy").evaluate(p, "unknown", {})
 
 
-CRITICAL = "common.py system/selection.py system/execution.py cluster/destroy.py lifecycle/purge.py database/restore.py lifecycle/operation.py lifecycle/ownership.py lifecycle/daemon_ownership.py lifecycle/kube_identity.py database/backup.py database/publication.py lifecycle/snapshot.py".split()
+CRITICAL = [
+    "common.py",
+    "system/selection.py",
+    "system/execution.py",
+    "cluster/destroy.py",
+    "lifecycle/purge.py",
+    "database/restore.py",
+    "lifecycle/operation.py",
+    "lifecycle/ownership.py",
+    "lifecycle/daemon_ownership.py",
+    "lifecycle/kube_identity.py",
+    "database/backup.py",
+    "database/publication.py",
+    "lifecycle/snapshot.py",
+]
 
 
 @pytest.mark.parametrize(
-    "bad", ["negative", "duplicate-line", "empty", "duplicate-class", "zero-line", None]
+    "bad",
+    [
+        "negative",
+        "duplicate-line",
+        "empty",
+        "duplicate-class",
+        "zero-line",
+        None,
+    ],
 )
 def test_critical_evidence_validation(tmp_path, bad):
     import xml.etree.ElementTree as ET

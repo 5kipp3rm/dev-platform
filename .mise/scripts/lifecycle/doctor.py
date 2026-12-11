@@ -1,18 +1,18 @@
 """Collect independent diagnostics; never contact Docker in the wrong shell."""
 
-import sys
+import json
 import os
+import platform
 import shutil
 import subprocess
-import json
-import platform
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import C, R, docker
+from project.tool_catalog import selected_tools
 from system.execution import guidance
 from system.selection import detect, validate
-from project.tool_catalog import selected_tools
 
 
 def diagnose(config, root, actual=None):

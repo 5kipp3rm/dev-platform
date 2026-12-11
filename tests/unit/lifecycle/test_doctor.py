@@ -1,5 +1,6 @@
-from lifecycle import doctor
 from unittest.mock import patch
+
+from lifecycle import doctor
 
 C = dict(execution="wsl", container_runtime="docker-engine", runtime="compose")
 

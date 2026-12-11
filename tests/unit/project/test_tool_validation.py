@@ -1,8 +1,9 @@
 import json
 import subprocess
+
 import pytest
 from project.tool_catalog import render
-from project.tool_validation import validate, native
+from project.tool_validation import native, validate
 
 
 @pytest.fixture

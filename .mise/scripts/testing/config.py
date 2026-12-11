@@ -7,7 +7,10 @@ ROOT = Path(__file__).resolve().parents[3]
 def load(root=ROOT):
     settings = json.loads((root / "testing.json").read_text())
     project = root / "project.json"
-    return (json.loads(project.read_text()) if project.exists() else {}, settings)
+    return (
+        json.loads(project.read_text()) if project.exists() else {},
+        settings,
+    )
 
 
 def selected(project, service):

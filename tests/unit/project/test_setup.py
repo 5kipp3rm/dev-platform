@@ -3,9 +3,10 @@
 import json
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
+
 import pytest
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = dict(
@@ -35,7 +36,12 @@ def test_generated_project(tmp_path, runtime, backend, frontend):
     config = tmp_path / "config.json"
     config.write_text(
         json.dumps(
-            {**BASE, "runtime": runtime, "backend": backend, "frontend": frontend}
+            {
+                **BASE,
+                "runtime": runtime,
+                "backend": backend,
+                "frontend": frontend,
+            }
         )
     )
     dest = tmp_path / "generated"

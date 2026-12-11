@@ -1,6 +1,7 @@
 from unittest.mock import patch
-import pytest
+
 import common
+import pytest
 
 
 @pytest.mark.parametrize(

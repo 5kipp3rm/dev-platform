@@ -3,12 +3,13 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lifecycle.operation import operation_lock
+
 from services.registry import discover, from_legacy, order
 
 
@@ -95,7 +96,10 @@ def main():
             document = edit(root, args.action, args.name, definition)
         print(
             json.dumps(
-                {"mode": "desired-state-only", "services": document["services"]},
+                {
+                    "mode": "desired-state-only",
+                    "services": document["services"],
+                },
                 indent=2,
             )
         )

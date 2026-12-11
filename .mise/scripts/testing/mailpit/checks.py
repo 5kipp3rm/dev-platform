@@ -1,6 +1,7 @@
-from service_common import *
-import probes
 import uuid
+
+import probes
+from service_common import *
 
 
 def mailpit_api():

@@ -1,8 +1,9 @@
 """Versioned service definitions; no infrastructure mutations or adapter execution."""
 
 import re
-import tomllib
 from pathlib import Path
+
+import tomllib
 
 NAME = re.compile(r"[a-z][a-z0-9-]{0,62}\Z")
 TYPES = {
@@ -42,7 +43,8 @@ def discover(root):
         if (kind, name) != (path.parent.parent.name, path.parent.name):
             raise ValueError(f"Adapter path mismatch: {path}")
         result[f"{kind}/{name}"] = dict(
-            adapter, **({"container": data["container"]} if "container" in data else {})
+            adapter,
+            **({"container": data["container"]} if "container" in data else {}),
         )
     return result
 

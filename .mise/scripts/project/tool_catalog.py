@@ -1,8 +1,9 @@
 """Single source of tool pins; no implicit upgrades."""
 
 import json
-import tomllib
 from pathlib import Path
+
+import tomllib
 
 CATALOG = Path(__file__).resolve().parents[2] / "config/tools.toml"
 

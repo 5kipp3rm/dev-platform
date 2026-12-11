@@ -1,19 +1,22 @@
 import sys
 from pathlib import Path
 from unittest.mock import patch
+
 import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[2] / ".mise/scripts"
 sys.path.insert(0, str(SCRIPTS))
-from system.execution import guidance, require_execution
 from lifecycle import status
+from system.execution import guidance, require_execution
 
 C = dict(execution="wsl", container_runtime="docker-desktop-wsl", runtime="compose")
 
 
 def test_windows_wsl_guidance():
     msg = guidance(
-        dict(C, wsl_distribution="Ubuntu"), r"H:\Development\my project", "windows"
+        dict(C, wsl_distribution="Ubuntu"),
+        r"H:\Development\my project",
+        "windows",
     )
     assert "wsl.exe -d Ubuntu --cd" in msg and "mise run status" in msg
 

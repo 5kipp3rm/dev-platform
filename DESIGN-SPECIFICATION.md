@@ -1,6 +1,6 @@
 # Local Development Platform
 
-**Master design and implementation contract — target v6**  
+**Master design and implementation contract — target v6**
 Baseline: v5 package. This document specifies the intended complete platform; it is not a claim that every feature is implemented or tested.
 
 ## 1. Purpose

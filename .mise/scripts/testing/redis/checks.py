@@ -1,5 +1,6 @@
-from service_common import *
 import uuid
+
+from service_common import *
 
 
 def redis_connection():

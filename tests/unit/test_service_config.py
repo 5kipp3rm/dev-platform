@@ -1,5 +1,5 @@
 import pytest
-from config import selected, endpoint, load
+from config import endpoint, load, selected
 from selection import validate
 
 
@@ -16,7 +16,10 @@ from selection import validate
 )
 def test_selected(service, value, expected):
     assert (
-        selected({("database" if service == "postgres" else service): value}, service)
+        selected(
+            {("database" if service == "postgres" else service): value},
+            service,
+        )
         == expected
     )
 
@@ -40,7 +43,11 @@ def test_endpoint():
 )
 def test_compatible(execution, provider):
     validate(
-        {"execution": execution, "container_runtime": provider, "runtime": "compose"}
+        {
+            "execution": execution,
+            "container_runtime": provider,
+            "runtime": "compose",
+        }
     )
 
 

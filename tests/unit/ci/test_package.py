@@ -1,9 +1,11 @@
-from .test_checks import load
-import subprocess
-import json
 import hashlib
+import json
+import subprocess
 import zipfile
+
 import pytest
+
+from .test_checks import load
 
 
 def test_tracked_source_only(tmp_path):
@@ -17,7 +19,10 @@ def test_tracked_source_only(tmp_path):
     for name in ("DEVELOPMENT-PROGRESS.md", "DEVELOPMENT-PLATFORM-GUIDE.md"):
         (tmp_path / name).write_text("documentation")
     git(
-        "add", "tracked.txt", "DEVELOPMENT-PROGRESS.md", "DEVELOPMENT-PLATFORM-GUIDE.md"
+        "add",
+        "tracked.txt",
+        "DEVELOPMENT-PROGRESS.md",
+        "DEVELOPMENT-PLATFORM-GUIDE.md",
     )
     git("commit", "-m", "initial")
     (tmp_path / "secret.txt").write_text("untracked")

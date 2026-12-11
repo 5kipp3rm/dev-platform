@@ -1,6 +1,7 @@
 import json
 import shutil
 from pathlib import Path
+
 import pytest
 from services.configure import edit, load
 from services.registry import discover
@@ -43,7 +44,10 @@ def test_add_remove_and_render(project):
     )
     d = load(project)
     result = render(d, discover(project / "adapters"))
-    assert set(result["compose"]["volumes"]) == {"postgres-data", "analytics-data"}
+    assert set(result["compose"]["volumes"]) == {
+        "postgres-data",
+        "analytics-data",
+    }
     assert result["compose"]["services"]["analytics"]["ports"] == [
         "127.0.0.1:15432:5432"
     ]

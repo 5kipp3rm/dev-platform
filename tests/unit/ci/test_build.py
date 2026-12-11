@@ -1,5 +1,6 @@
-from .test_checks import load
 import json
+
+from .test_checks import load
 
 
 def test_selected_builds(tmp_path):

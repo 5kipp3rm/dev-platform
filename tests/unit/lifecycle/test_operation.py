@@ -1,8 +1,9 @@
 import importlib.util
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
+
 import pytest
 
 spec = importlib.util.spec_from_file_location(
@@ -23,9 +24,8 @@ def test_lock_contention(tmp_path):
 
 
 def test_lock_released_on_failure(tmp_path):
-    with pytest.raises(ValueError):
-        with op.operation_lock(tmp_path):
-            raise ValueError("failure")
+    with pytest.raises(ValueError), op.operation_lock(tmp_path):
+        raise ValueError("failure")
     with op.operation_lock(tmp_path):
         pass
 
@@ -70,7 +70,10 @@ def test_python_arguments(tmp_path):
     config(tmp_path, [["python", "script.py"]])
     calls = []
     op.execute(
-        tmp_path, "create", ["--yes"], runner=lambda cmd, **kw: calls.append(cmd)
+        tmp_path,
+        "create",
+        ["--yes"],
+        runner=lambda cmd, **kw: calls.append(cmd),
     )
     assert calls == [[sys.executable, "script.py", "--yes"]]
 
@@ -132,9 +135,8 @@ def test_missing_operation_identity(tmp_path):
 
 @pytest.mark.parametrize("filename", ["../escape", "..", ""])
 def test_invalid_lock_filename(tmp_path, filename):
-    with pytest.raises(ValueError):
-        with op.operation_lock(tmp_path, filename):
-            pass
+    with pytest.raises(ValueError), op.operation_lock(tmp_path, filename):
+        pass
 
 
 def test_unknown_operation(tmp_path):

@@ -1,7 +1,8 @@
 from unittest.mock import patch
-import pytest
+
 import probes
-from config import load, ROOT
+import pytest
+from config import ROOT, load
 
 P = {"port": 18080, "name": "demo"}
 _, S = load()

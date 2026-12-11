@@ -1,11 +1,12 @@
+import json
 import sys
 from pathlib import Path
-import json
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".mise/scripts"))
-from database.publication import publish, resolve
 from database.backup import backup, checksum
+from database.publication import publish, resolve
 from database.restore import restore
 
 

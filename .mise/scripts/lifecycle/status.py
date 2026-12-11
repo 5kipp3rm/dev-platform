@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import C, M, L, R, docker, compose, kube, owned  # noqa: F401
+from common import C, L, M, R, compose, docker, kube, owned  # noqa: F401
 from system.execution import guidance
 from system.selection import detect, validate
 

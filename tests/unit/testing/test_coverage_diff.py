@@ -13,7 +13,8 @@ def test_coverage(tmp_path):
         '<coverage><class filename="a.py"><lines><line number="2" hits="1"/><line number="3" hits="0"/></lines></class></coverage>'
     )
     assert evaluate(
-        {"a.py": {2, 3}, "b.py": {1}, "app.go": {1}, "tests/test_a.py": {1}}, [p]
+        {"a.py": {2, 3}, "b.py": {1}, "app.go": {1}, "tests/test_a.py": {1}},
+        [p],
     ) == (1, 2, ["b.py", "app.go"])
     assert evaluate({"a.py": {2}}, [p, p]) == (0, 0, ["a.py"])
 

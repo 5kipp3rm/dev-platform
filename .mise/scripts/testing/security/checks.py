@@ -1,5 +1,6 @@
-from service_common import *
 import json
+
+from service_common import *
 
 
 def security_check():

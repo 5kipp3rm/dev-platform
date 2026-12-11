@@ -23,7 +23,13 @@ if M != "none":
     if present:
         owned()
     elif M == "k3d":
-        run("k3d", "cluster", "create", "--config", "infrastructure/k3d/cluster.json")
+        run(
+            "k3d",
+            "cluster",
+            "create",
+            "--config",
+            "infrastructure/k3d/cluster.json",
+        )
     if M == "k3d" and not verify_resources(R, C, out):
         raise RuntimeError("Created cluster has no verified owner containers")
     record(R, C)

@@ -1,9 +1,9 @@
-import os
-import subprocess
-import pathlib
 import ast
 import json
+import os
+import pathlib
 import re
+import subprocess
 import sys
 
 root = pathlib.Path.cwd()
@@ -37,7 +37,11 @@ for name in sorted(set(files)):
     for i, line in enumerate(source.splitlines(), 1):
         if re.search(r"^<<<<<<< |^>>>>>>> |^=======$", line):
             findings.append(
-                {"file": name, "line": i, "issue": "Possible merge conflict marker"}
+                {
+                    "file": name,
+                    "line": i,
+                    "issue": "Possible merge conflict marker",
+                }
             )
 (report / "review.json").write_text(
     json.dumps(

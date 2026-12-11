@@ -1,9 +1,9 @@
-import unittest
 import sys
+import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".mise/scripts/system"))
-from selection import OPTIONS, validate, detect
+from selection import OPTIONS, detect, validate
 
 
 class SelectionTests(unittest.TestCase):
@@ -29,7 +29,11 @@ class SelectionTests(unittest.TestCase):
         e = next(x for x in OPTIONS if x != detect())
         with self.assertRaises(ValueError):
             validate(
-                dict(execution=e, container_runtime=OPTIONS[e][0], runtime="compose"),
+                dict(
+                    execution=e,
+                    container_runtime=OPTIONS[e][0],
+                    runtime="compose",
+                ),
                 actual=True,
             )
 

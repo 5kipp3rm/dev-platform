@@ -1,7 +1,7 @@
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace
-import json
 
 
 def load(name):
@@ -73,5 +73,7 @@ def test_concurrent_report_writer_rejected(tmp_path):
     with module.operation_lock(tmp_path, "checks.lock"):
         with pytest.raises(RuntimeError, match="holds the lock"):
             module.run_checks(
-                ["test"], tmp_path, lambda *a, **k: pytest.fail("ran despite lock")
+                ["test"],
+                tmp_path,
+                lambda *a, **k: pytest.fail("ran despite lock"),
             )

@@ -2,8 +2,8 @@
 
 import subprocess
 import sys
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def line_gate(report, minimum):

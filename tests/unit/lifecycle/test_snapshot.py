@@ -1,8 +1,9 @@
 from unittest.mock import Mock
+
 import pytest
-from lifecycle.snapshot import snapshot
-from database.publication import publish
 from database.backup import checksum
+from database.publication import publish
+from lifecycle.snapshot import snapshot
 
 
 @pytest.fixture

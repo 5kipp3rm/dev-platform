@@ -1,7 +1,11 @@
 import pytest
 from lifecycle.ownership import record, verify
 
-CONFIG = {"name": "sample", "runtime": "compose", "container_runtime": "docker-engine"}
+CONFIG = {
+    "name": "sample",
+    "runtime": "compose",
+    "container_runtime": "docker-engine",
+}
 
 
 def test_record_and_verify(tmp_path):

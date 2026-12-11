@@ -1,6 +1,7 @@
 """Validate project inputs before writing any files."""
 
 import re
+
 from system.selection import validate
 
 OPTIONS = {

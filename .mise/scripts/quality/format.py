@@ -1,5 +1,5 @@
-import subprocess
 import shutil
+import subprocess
 
 if __name__ == "__main__":
     args = ["ruff", "format", "--check", ".mise/scripts", "tests"]

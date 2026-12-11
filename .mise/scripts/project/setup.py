@@ -4,9 +4,9 @@
 import argparse
 import json
 import pathlib
+import platform
 import subprocess
 import sys
-import platform
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from project.configuration import validate_project
@@ -76,7 +76,11 @@ def generate(root, c):
         if volume:
             s["volumes"] = [volume]
         services[name] = s
-        container = {"name": name, "image": image, "ports": [{"containerPort": port}]}
+        container = {
+            "name": name,
+            "image": image,
+            "ports": [{"containerPort": port}],
+        }
         if env:
             container["env"] = [{"name": k, "value": v} for k, v in env.items()]
         if build:
@@ -198,9 +202,11 @@ def generate(root, c):
             8080,
             c["port"],
             "./backend",
-            {"DATABASE_URL": "postgresql://dev:local-only@postgres:5432/dev"}
-            if c["database"] == "postgres"
-            else None,
+            (
+                {"DATABASE_URL": "postgresql://dev:local-only@postgres:5432/dev"}
+                if c["database"] == "postgres"
+                else None
+            ),
         )
     if c["frontend"] != "none":
         write(
@@ -215,9 +221,7 @@ def generate(root, c):
                         **(
                             {"react": "19.0.0", "react-dom": "19.0.0"}
                             if c["frontend"] == "react"
-                            else {"vue": "3.5.13"}
-                            if c["frontend"] == "vue"
-                            else {}
+                            else ({"vue": "3.5.13"} if c["frontend"] == "vue" else {})
                         ),
                     },
                 }
@@ -240,7 +244,11 @@ def generate(root, c):
             'FROM node:22-alpine\nWORKDIR /app\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD ["npm","run","dev"]\n',
         )
         service(
-            "frontend", c["name"] + "-frontend:dev", 5173, c["port"] + 1, "./frontend"
+            "frontend",
+            c["name"] + "-frontend:dev",
+            5173,
+            c["port"] + 1,
+            "./frontend",
         )
     if c["mobile"] != "none":
         write(
@@ -322,19 +330,31 @@ def main():
         name = input("Project name: ").strip()
         kind = choose(
             "Project type",
-            ["backend", "frontend", "full-stack", "mobile", "full-stack + mobile"],
+            [
+                "backend",
+                "frontend",
+                "full-stack",
+                "mobile",
+                "full-stack + mobile",
+            ],
         )
         c = {
             "name": name,
-            "backend": choose("Backend", ["python", "node", "go"])
-            if kind in ("backend", "full-stack", "full-stack + mobile")
-            else "none",
-            "frontend": choose("Frontend", ["react", "vue", "vanilla"])
-            if kind in ("frontend", "full-stack", "full-stack + mobile")
-            else "none",
-            "mobile": choose("Mobile targets", ["android", "ios", "both"])
-            if "mobile" in kind
-            else "none",
+            "backend": (
+                choose("Backend", ["python", "node", "go"])
+                if kind in ("backend", "full-stack", "full-stack + mobile")
+                else "none"
+            ),
+            "frontend": (
+                choose("Frontend", ["react", "vue", "vanilla"])
+                if kind in ("frontend", "full-stack", "full-stack + mobile")
+                else "none"
+            ),
+            "mobile": (
+                choose("Mobile targets", ["android", "ios", "both"])
+                if "mobile" in kind
+                else "none"
+            ),
         }
         c["database"] = (
             choose("Database", ["none", "postgres"])

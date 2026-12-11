@@ -1,5 +1,5 @@
-from service_common import *
 import probes
+from service_common import *
 
 
 def frontend_integration():

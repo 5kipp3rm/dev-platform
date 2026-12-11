@@ -1,12 +1,14 @@
 import json
 import subprocess
 import urllib.request
+
 from config import endpoint
 
 
 def http(project, settings, service):
     with urllib.request.urlopen(
-        endpoint(project, settings, service), timeout=settings["timeout_seconds"]
+        endpoint(project, settings, service),
+        timeout=settings["timeout_seconds"],
     ) as response:
         if response.status != 200:
             raise AssertionError(f"{service}: HTTP {response.status}")

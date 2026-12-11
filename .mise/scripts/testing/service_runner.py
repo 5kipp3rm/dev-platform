@@ -1,5 +1,6 @@
-import sys
 import subprocess
+import sys
+
 from config import ROOT, load, selected
 
 

@@ -13,7 +13,9 @@ def test_android(monkeypatch):
 
 def test_ios(monkeypatch):
     monkeypatch.setattr(
-        checks, "command", lambda *args: '{"devices":{"runtime":[{"state":"Booted"}]}}'
+        checks,
+        "command",
+        lambda *args: '{"devices":{"runtime":[{"state":"Booted"}]}}',
     )
     checks.mobile_ios()
 

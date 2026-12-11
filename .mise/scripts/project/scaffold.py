@@ -1,20 +1,25 @@
-import shutil
 import json
-from lifecycle.daemon_ownership import LABEL, token, label_compose
+import shutil
 from pathlib import Path
+
+from lifecycle.daemon_ownership import LABEL, label_compose, token
 
 SOURCE = Path(__file__).resolve().parents[3]
 
 
 def install(root):
     shutil.copytree(
-        SOURCE / ".mise", root / ".mise", ignore=shutil.ignore_patterns("__pycache__")
+        SOURCE / ".mise",
+        root / ".mise",
+        ignore=shutil.ignore_patterns("__pycache__"),
     )
     shutil.copytree(SOURCE / "infrastructure", root / "infrastructure")
     shutil.copytree(SOURCE / "adapters", root / "adapters")
     shutil.copytree(SOURCE / ".github", root / ".github")
     shutil.copytree(
-        SOURCE / "tests", root / "tests", ignore=shutil.ignore_patterns("__pycache__")
+        SOURCE / "tests",
+        root / "tests",
+        ignore=shutil.ignore_patterns("__pycache__"),
     )
     for name in (
         "testing.json",
@@ -69,7 +74,11 @@ def infrastructure(root, c, compose, manifests, tilt):
                         "labels": [
                             {
                                 "label": LABEL + "=" + owner,
-                                "nodeFilters": ["server:*", "agent:*", "loadbalancer"],
+                                "nodeFilters": [
+                                    "server:*",
+                                    "agent:*",
+                                    "loadbalancer",
+                                ],
                             }
                         ]
                     },

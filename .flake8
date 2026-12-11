@@ -1,0 +1,4 @@
+[flake8]
+max-line-length = 120
+ignore = F403,F405,E402,E501,W503,F401,E741
+exclude = .git,__pycache__,.local,.venv,node_modules

@@ -1,9 +1,9 @@
 """Render a standalone preview of declarative container adapters; no deployment."""
 
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from services.configure import load
@@ -54,7 +54,10 @@ def render(document, adapters):
             "template": {"metadata": {"labels": labels}, "spec": pod},
         }
         workload = "Deployment"
-        svc = {"selector": labels, "ports": [{"port": port, "targetPort": port}]}
+        svc = {
+            "selector": labels,
+            "ports": [{"port": port, "targetPort": port}],
+        }
         mount = contract.get("mount")
         if mount is not None:
             if (

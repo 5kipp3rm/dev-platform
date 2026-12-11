@@ -1,8 +1,8 @@
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
-import subprocess
 
 spec = importlib.util.spec_from_file_location(
     "dependency_audit",

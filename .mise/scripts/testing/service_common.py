@@ -1,5 +1,6 @@
 import subprocess
 import sys
+
 from config import ROOT, load
 
 
@@ -15,7 +16,10 @@ def cfg():
 
 def live():
     p, s = cfg()
-    assert p["runtime"] in ("compose", "k3d"), "Live tests require a container runtime"
+    assert p["runtime"] in (
+        "compose",
+        "k3d",
+    ), "Live tests require a container runtime"
     sys.path.insert(0, str(ROOT / ".mise/scripts"))
     from common import owned, owned_kube
 
@@ -78,7 +82,11 @@ def native(service, coverage=False):
         command(*args, cwd=d)
         if coverage:
             result = command(
-                "go", "tool", "cover", "-func=" + str(report / "coverage.out"), cwd=d
+                "go",
+                "tool",
+                "cover",
+                "-func=" + str(report / "coverage.out"),
+                cwd=d,
             )
             assert float(result.splitlines()[-1].split()[-1].rstrip("%")) >= 80
     elif service == "backend" and p["backend"] == "python":

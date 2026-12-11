@@ -1,8 +1,9 @@
 """Read-only execution diagnostics; never switch Docker contexts implicitly."""
 
-import subprocess
 import os
+import subprocess
 from pathlib import PureWindowsPath
+
 from system.selection import detect, validate
 
 

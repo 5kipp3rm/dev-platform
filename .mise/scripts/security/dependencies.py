@@ -30,7 +30,16 @@ def plans(root):
         if tech == "none":
             continue
         if tech == "go":
-            yield component, ["govulncheck", "-json", "./..."], folder, "go.mod"
+            yield (
+                component,
+                [
+                    "govulncheck",
+                    "-json",
+                    "./...",
+                ],
+                folder,
+                "go.mod",
+            )
         elif tech == "python":
             yield (
                 component,

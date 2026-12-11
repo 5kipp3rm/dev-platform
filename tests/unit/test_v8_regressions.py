@@ -1,15 +1,16 @@
-import sys
 import json
 import subprocess
-import tomllib
+import sys
 from pathlib import Path
+
 import pytest
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".mise/scripts"))
 from system.execution import guidance
-from testing.coverage_policy import evaluate
 from testing.coverage_modules import missing
+from testing.coverage_policy import evaluate
 
 
 def test_wrong_wsl_distribution(monkeypatch):

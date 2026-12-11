@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import pytest
 from services.registry import discover, from_legacy, order
 
@@ -36,7 +37,10 @@ def test_multiple_instances():
         doc(api=service(depends_on="api")),
         doc(**{"../bad": service()}),
         {"schema_version": True, "services": {}},
-        doc(api=service(depends_on=["other"]), other=service(depends_on=["api"])),
+        doc(
+            api=service(depends_on=["other"]),
+            other=service(depends_on=["api"]),
+        ),
     ],
 )
 def test_invalid(d):

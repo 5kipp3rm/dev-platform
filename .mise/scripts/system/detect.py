@@ -1,10 +1,11 @@
-import sys
 import json
 import platform
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import C
+
 from system.selection import detect
 
 print(
@@ -19,7 +20,8 @@ print(
     )
 )
 if C:
-    from system.execution import require_execution
     from common import R
+
+    from system.execution import require_execution
 
     require_execution(C, R)

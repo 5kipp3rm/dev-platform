@@ -1,8 +1,13 @@
 import json
-import pytest
-from lifecycle.daemon_ownership import LABEL, token, label_compose, verify_resources
 
-CONFIG = {"name": "demo", "runtime": "compose", "container_runtime": "docker-engine"}
+import pytest
+from lifecycle.daemon_ownership import LABEL, label_compose, token, verify_resources
+
+CONFIG = {
+    "name": "demo",
+    "runtime": "compose",
+    "container_runtime": "docker-engine",
+}
 
 
 def test_label_compose(tmp_path):
@@ -25,9 +30,11 @@ def test_resource_inspection(tmp_path, kind, foreign):
         labels = {LABEL: "foreign" if foreign else token(tmp_path, CONFIG)}
         return json.dumps(
             [
-                {"Config": {"Labels": labels}}
-                if kind == "container"
-                else {"Labels": labels}
+                (
+                    {"Config": {"Labels": labels}}
+                    if kind == "container"
+                    else {"Labels": labels}
+                )
             ]
         )
 

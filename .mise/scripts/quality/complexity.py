@@ -1,5 +1,5 @@
-import subprocess
 import shutil
+import subprocess
 
 if __name__ == "__main__":
     args = ["radon", "cc", ".mise/scripts", "-s", "-n", "C"]

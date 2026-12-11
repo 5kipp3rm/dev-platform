@@ -19,10 +19,11 @@ ignore = [
     "BLE001",
     "TRY004",
     "PERF102",
+    "C408",
+    "SIM117",
 ]
 
 [tool.mypy]
 mypy_path = ".mise/scripts"
 explicit_package_bases = true
 ignore_missing_imports = true
-
