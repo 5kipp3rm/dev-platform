@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task",
+  "type": "object",
+  "properties": {
+    "task_id": { "type": "string" },
+    "milestone": { "type": "string" },
+    "title": { "type": "string" },
+    "assigned_agent": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "READY",
+        "ASSIGNED",
+        "IN_PROGRESS",
+        "VALIDATING",
+        "REVIEWING",
+        "CI_PENDING",
+        "FAILED",
+        "BLOCKED",
+        "READY_FOR_REVIEW",
+        "COMPLETED",
+        "CANCELLED"
+      ]
+    },
+    "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "dependencies": { "type": "array", "items": { "type": "string" } },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+    "allowed_paths": { "type": "array", "items": { "type": "string" } },
+    "branch": { "type": "string" },
+    "expected_head": { "type": ["string", "null"] },
+    "required_validations": { "type": "array", "items": { "type": "string" } },
+    "artifacts": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["task_id", "milestone", "title", "assigned_agent", "status", "priority"]
+}

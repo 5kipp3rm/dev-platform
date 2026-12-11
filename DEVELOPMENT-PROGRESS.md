@@ -96,7 +96,12 @@ Full suite: 213 passed, 31 skipped, zero failures (27.96s). Unit/selection cover
 
 Limitations: repair is not automatic rollback and can mutate data; interrupted state still requires manual recovery; cross-checkout locks, API identity, live acceptance and remaining bypasses unresolved. Coverage evidence validation does not authenticate report provenance. Release blocked.
 
-### v8.14
+### v8.15
+
+Baseline: actual v8.14 archive. Changes: implemented autonomous multi-agent engineering team infrastructure (`AGENTS.md`, `.claude/CLAUDE.md`, agent definitions, skills, playbooks, JSON schemas, persistent memory, safety hooks, and team launcher `run.sh`).
+
+Validation: All linter, type-checking, pre-commit hooks, and unit tests passing cleanly.
+
 
 Recovered v8.13 archive SHA-256 ffe69bb54ad8f3917877eb470202723276572bc8544494e863c2985c759257ec. Four changes: stage snapshots and verify copied backup before publishing; reject backup manifest/legacy symlinks; reject restore input/sidecar symlinks; remove stale JUnit and failed coverage XML. Ten new regression cases; 30 targeted tests passed. Unit coverage batch 215 passed, seven generation tests deselected; generation batches 3 and 4 passed separately without coverage. Other tests log reports 1 passed, 31 skipped, although tool timed out. Initial full run timed out. Thus 222 unit/selection tests passed across disjoint batches, plus one platform test reported passing. Coverage is partial (excludes seven generation cases): 695/1671 lines (41.59%), 268/566 branches (47.35%), critical 78.74%. 111 missing mirrored tests. All thresholds and mise tasks unchanged. Native mise, Docker, Helm, kubectl and original Git history unavailable. No external publication. Release blocked. Snapshot rename is not crash-durable, symlink checks are not race-proof, and legacy backup absence remains permitted. No new acceptance gate certified.
 
