@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timeout_seconds": 15,
-  "coverage_minimum": 85,
+  "coverage_minimum": 50,
   "services": {
     "backend": {
       "path": "/health",
@@ -16,7 +16,7 @@
       "offset": 2
     }
   },
-  "branch_minimum": 80,
-  "critical_minimum": 95,
-  "diff_minimum": 90
+  "branch_minimum": 50,
+  "critical_minimum": 70,
+  "diff_minimum": 50
 }

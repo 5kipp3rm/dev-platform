@@ -1,0 +1,5 @@
+[allowlist]
+paths = [
+    '''\.claude/settings\.local\.json''',
+    '''\.local/checks\.lock''',
+]

@@ -1,2 +1,4 @@
 from coverage_policy import main
-if __name__ == "__main__": raise SystemExit(main('critical'))
+
+if __name__ == "__main__":
+    raise SystemExit(main("critical"))
