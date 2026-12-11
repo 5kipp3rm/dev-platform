@@ -24,7 +24,7 @@ def live():
 
 
 def exec_service(service, *args):
-    p, s = live()
+    p, _ = live()
     if p["runtime"] == "k3d":
         kind = "statefulset" if service == "postgres" else "deployment"
         return command(

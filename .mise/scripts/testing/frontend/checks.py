@@ -15,5 +15,5 @@ def frontend_coverage():
 
 
 def frontend_e2e():
-    p, s = live()
+    _, _ = live()
     command("npm", "run", "e2e", cwd=ROOT / "frontend")

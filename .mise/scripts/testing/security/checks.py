@@ -3,7 +3,7 @@ import json
 
 
 def security_check():
-    p, _ = live()
+    _, _ = live()
     data = json.loads((ROOT / "infrastructure/compose/compose.json").read_text())
     assert all(
         port.startswith("127.0.0.1:")
