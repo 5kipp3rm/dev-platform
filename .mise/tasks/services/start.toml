@@ -1,0 +1,3 @@
+["service:start"]
+description = "Start a configured service"
+run = "python .mise/scripts/services/start.py"
