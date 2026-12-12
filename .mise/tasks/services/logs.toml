@@ -1,0 +1,3 @@
+["service:logs"]
+description = "Show logs for a configured service"
+run = "python .mise/scripts/services/logs.py"

@@ -1,0 +1,3 @@
+["service:status"]
+description = "Check status of a configured service"
+run = "python .mise/scripts/services/status.py"
