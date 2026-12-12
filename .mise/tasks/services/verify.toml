@@ -1,0 +1,3 @@
+["service:verify"]
+description = "Verify runtime health of a configured service"
+run = "python .mise/scripts/services/verify.py"

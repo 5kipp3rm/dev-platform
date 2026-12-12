@@ -1,0 +1,3 @@
+["service:reconcile"]
+description = "Reconcile desired service configuration with runtime state"
+run = "python .mise/scripts/services/reconcile.py"
