@@ -29,3 +29,10 @@
 
 ## Milestone 8 — Backup, Recovery, and Lifecycle Safety
 - Atomic state writes, operation locking, verified backups, and robust database restore.
+
+## Milestone 9 — Declarative Database Schema Management (Database Schema as Code)
+- Declarative YAML database schemas (`schemas/`, `migrations/`, `seeds/`).
+- Schema validation, database introspection, diffing, and drift detection.
+- Versioned migration generation, safety policy risk classification, and transactional application.
+- Setup wizard, service registry, Docker Compose, and Helm integration for PostgreSQL MVP.
+

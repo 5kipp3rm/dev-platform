@@ -96,11 +96,12 @@ Full suite: 213 passed, 31 skipped, zero failures (27.96s). Unit/selection cover
 
 Limitations: repair is not automatic rollback and can mutate data; interrupted state still requires manual recovery; cross-checkout locks, API identity, live acceptance and remaining bypasses unresolved. Coverage evidence validation does not authenticate report provenance. Release blocked.
 
-### v8.16
+### v8.17
 
-Baseline: v8.15. Changes: Implemented Milestone 1 (Complete Service Runtime Management) with new CLI commands and mise tasks (`service:list`, `service:start`, `service:stop`, `service:status`, `service:logs`). Merged PR #4 into `main`.
+Baseline: v8.16. Changes: Initiated Milestone 9 (Declarative Database Schema Management / Database Schema as Code), updating `ROADMAP.md` and `BACKLOG.md` with PostgreSQL MVP requirements, versioned YAML schema definitions, migration generation, and safety policies.
 
-Validation: All 259 unit tests passed successfully.
+Validation: All formatting, linting, type-checking, and unit tests passing successfully.
+
 
 
 
