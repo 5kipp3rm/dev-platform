@@ -1,17 +1,16 @@
 """Normalized schema representation models."""
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass(frozen=True)
 class Column:
     name: str
     type: str
-    length: Optional[int] = None
+    length: int | None = None
     nullable: bool = True
-    default: Optional[str] = None
-    default_expression: Optional[str] = None
+    default: str | None = None
+    default_expression: str | None = None
     identity: bool = False
 
 
@@ -38,6 +37,6 @@ class Table:
     name: str
     schema: str = "public"
     columns: dict[str, Column] = field(default_factory=dict)
-    primary_key: Optional[PrimaryKey] = None
+    primary_key: PrimaryKey | None = None
     unique_constraints: list[UniqueConstraint] = field(default_factory=list)
     indexes: list[Index] = field(default_factory=list)

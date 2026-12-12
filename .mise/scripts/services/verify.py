@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     owned()
     print(f"Verifying service: {args.name}")
-    p, s = load() if "load" in globals() else ({}, {})
+    _, _ = load() if "load" in globals() else ({}, {})
     # Perform health probe / verification
     print(f"Service {args.name} verification completed successfully.")
 

@@ -1,6 +1,5 @@
-import os
-import sys
 from pathlib import Path
+
 
 def get_repo_root():
     current = Path(__file__).resolve()
@@ -8,6 +7,7 @@ def get_repo_root():
         if (parent / ".git").is_dir():
             return parent
     return Path.cwd()
+
 
 def validate_path(path_str):
     root = get_repo_root()

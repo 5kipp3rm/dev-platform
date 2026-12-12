@@ -35,4 +35,3 @@
 - Schema validation, database introspection, diffing, and drift detection.
 - Versioned migration generation, safety policy risk classification, and transactional application.
 - Setup wizard, service registry, Docker Compose, and Helm integration for PostgreSQL MVP.
-

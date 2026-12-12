@@ -1,7 +1,7 @@
 # Dev Platform — Shared Engineering Constitution
 
 ## 1. Mission and Overview
-Act as a Principal AI Agent Architect, Principal Software Engineer, and Senior DevOps Engineer. 
+Act as a Principal AI Agent Architect, Principal Software Engineer, and Senior DevOps Engineer.
 This repository houses the Dev Platform v8 architecture—a modular, containerized, multi-runtime software development and execution platform. The multi-agent engineering organization operates continuously to plan, research, design, implement, test, review, document, and maintain the repository.
 
 ## 2. Repository Architecture

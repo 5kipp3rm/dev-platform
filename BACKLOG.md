@@ -11,4 +11,3 @@
 
 ## Low Priority
 6. **Documentation Hub**: Expand `docs/` with complete usage tutorials and architecture guides.
-
