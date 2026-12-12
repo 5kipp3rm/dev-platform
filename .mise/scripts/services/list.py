@@ -22,7 +22,9 @@ def main(root=Path(".")):
     print("Configured services (startup order):")
     for name in ordered:
         svc = document["services"][name]
-        print(f"  - {name} ({svc['type']}/{svc['adapter']}) deps: {svc.get('depends_on', [])}")
+        print(
+            f"  - {name} ({svc['type']}/{svc['adapter']}) deps: {svc.get('depends_on', [])}"
+        )
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import M, compose, kube, owned
-import probes
+from common import owned
+from config import load
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     owned()
     print(f"Verifying service: {args.name}")
-    p, s = load() if "load" in globals() else ({}, {})
+    _, _ = load() if "load" in globals() else ({}, {})
     # Perform health probe / verification
     print(f"Service {args.name} verification completed successfully.")
 

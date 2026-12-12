@@ -1,8 +1,7 @@
-import json
 from pathlib import Path
-import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
+
 
 def test_helm_chart_structure():
     chart_yaml = ROOT / "infrastructure/helm/local/Chart.yaml"

@@ -5,7 +5,12 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - fix/windows-cross-platform
+      - main
+      - "fix/**"
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -16,7 +21,7 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event.repository.private && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/windows-cross-platform') && (github.actor == '5kipp3rm')
+    if: github.event.repository.private && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/fix/') || startsWith(github.ref, 'refs/heads/feature/') || github.event_name == 'pull_request') && (github.actor == '5kipp3rm')
 
     strategy:
       fail-fast: false
