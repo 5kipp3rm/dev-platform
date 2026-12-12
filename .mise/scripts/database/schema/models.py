@@ -1,7 +1,7 @@
 """Normalized schema representation models."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -18,26 +18,26 @@ class Column:
 @dataclass(frozen=True)
 class PrimaryKey:
     name: str
-    columns: List[str]
+    columns: list[str]
 
 
 @dataclass(frozen=True)
 class UniqueConstraint:
     name: str
-    columns: List[str]
+    columns: list[str]
 
 
 @dataclass(frozen=True)
 class Index:
     name: str
-    columns: List[str]
+    columns: list[str]
 
 
 @dataclass(frozen=True)
 class Table:
     name: str
     schema: str = "public"
-    columns: Dict[str, Column] = field(default_factory=dict)
+    columns: dict[str, Column] = field(default_factory=dict)
     primary_key: Optional[PrimaryKey] = None
-    unique_constraints: List[UniqueConstraint] = field(default_factory=list)
-    indexes: List[Index] = field(default_factory=list)
+    unique_constraints: list[UniqueConstraint] = field(default_factory=list)
+    indexes: list[Index] = field(default_factory=list)
