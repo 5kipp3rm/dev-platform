@@ -43,7 +43,11 @@ def parse_yaml_schema(path: Path) -> Table:
         )
 
     pk_data = spec.get("primaryKey")
-    pk = PrimaryKey(name=pk_data["name"], columns=pk_data["columns"]) if pk_data else None
+    pk = (
+        PrimaryKey(name=pk_data["name"], columns=pk_data["columns"])
+        if pk_data
+        else None
+    )
 
     uq_list = [
         UniqueConstraint(name=u["name"], columns=u["columns"])
@@ -51,8 +55,7 @@ def parse_yaml_schema(path: Path) -> Table:
     ]
 
     idx_list = [
-        Index(name=i["name"], columns=i["columns"])
-        for i in spec.get("indexes", [])
+        Index(name=i["name"], columns=i["columns"]) for i in spec.get("indexes", [])
     ]
 
     return Table(

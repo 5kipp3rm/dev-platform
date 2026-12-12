@@ -8,6 +8,7 @@ from services.render import render
 
 ROOT = Path(__file__).resolve().parents[3]
 
+
 @pytest.fixture
 def project(tmp_path):
     shutil.copytree(ROOT / "adapters", tmp_path / "adapters")
@@ -26,9 +27,25 @@ def project(tmp_path):
     )
     return tmp_path
 
+
 def test_multi_instance_databases(project):
-    edit(project, "add", "primary-db", dict(type="database", adapter="postgres", host_port=15432))
-    edit(project, "add", "replica-db", dict(type="database", adapter="postgres", host_port=15433, depends_on=["primary-db"]))
+    edit(
+        project,
+        "add",
+        "primary-db",
+        dict(type="database", adapter="postgres", host_port=15432),
+    )
+    edit(
+        project,
+        "add",
+        "replica-db",
+        dict(
+            type="database",
+            adapter="postgres",
+            host_port=15433,
+            depends_on=["primary-db"],
+        ),
+    )
     d = load(project)
     result = render(d, discover(project / "adapters"))
 

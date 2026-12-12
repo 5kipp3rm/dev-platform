@@ -1,6 +1,5 @@
-from pathlib import Path
-import pytest
 from database.schema.parser import parse_yaml_schema
+
 
 def test_parse_valid_schema(tmp_path):
     schema_file = tmp_path / "user.yaml"
