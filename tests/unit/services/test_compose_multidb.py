@@ -8,6 +8,7 @@ from services.render import render
 
 ROOT = Path(__file__).resolve().parents[3]
 
+
 @pytest.fixture
 def multidb_project(tmp_path):
     shutil.copytree(ROOT / "adapters", tmp_path / "adapters")
@@ -26,10 +27,31 @@ def multidb_project(tmp_path):
     )
     return tmp_path
 
+
 def test_multidb_compose_generation(multidb_project):
-    edit(multidb_project, "add", "db-primary", dict(type="database", adapter="postgres", host_port=15432))
-    edit(multidb_project, "add", "db-analytics", dict(type="database", adapter="postgres", host_port=15433, depends_on=["db-primary"]))
-    edit(multidb_project, "add", "cache-redis", dict(type="cache", adapter="redis", host_port=16379, depends_on=["db-primary"]))
+    edit(
+        multidb_project,
+        "add",
+        "db-primary",
+        dict(type="database", adapter="postgres", host_port=15432),
+    )
+    edit(
+        multidb_project,
+        "add",
+        "db-analytics",
+        dict(
+            type="database",
+            adapter="postgres",
+            host_port=15433,
+            depends_on=["db-primary"],
+        ),
+    )
+    edit(
+        multidb_project,
+        "add",
+        "cache-redis",
+        dict(type="cache", adapter="redis", host_port=16379, depends_on=["db-primary"]),
+    )
 
     document = load(multidb_project)
     rendered = render(document, discover(multidb_project / "adapters"))
