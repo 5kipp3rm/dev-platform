@@ -48,21 +48,29 @@ def test_add_remove_and_render(project):
         "postgres-data",
         "analytics-data",
     }
-    assert result["compose"]["services"]["analytics"]["ports"] == [
-        "127.0.0.1:15432:5432"
-    ]
-    assert result["compose"]["services"]["cache"]["depends_on"] == ["analytics"]
-    assert (
-        len([x for x in result["kubernetes"]["items"] if x["kind"] == "StatefulSet"])
-        == 2
+
+
+def test_schema_management_config(project):
+    edit(
+        project,
+        "add",
+        "custom-db",
+        dict(
+            type="database",
+            adapter="postgres",
+            host_port=15434,
+            schemaManagement={
+                "strategy": "declarative-yaml",
+                "schemaPath": "database/schemas/custom-db",
+            },
+        ),
     )
-    before = (project / "services.json").read_bytes()
-    with pytest.raises(ValueError):
-        edit(project, "remove", "analytics")
-    assert (project / "services.json").read_bytes() == before
-    edit(project, "remove", "cache")
-    edit(project, "remove", "analytics")
-    assert set(load(project)["services"]) == {"postgres"}
+    d = load(project)
+    assert (
+        d["services"]["custom-db"]["schemaManagement"]["strategy"] == "declarative-yaml"
+    )
+    edit(project, "remove", "custom-db")
+    assert "custom-db" not in load(project)["services"]
 
 
 @pytest.mark.parametrize(

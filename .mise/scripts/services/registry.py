@@ -82,6 +82,19 @@ def order(document, adapters):
             if type(port) is not int or not 1024 <= port <= 65535 or port in ports:
                 raise ValueError(f"Invalid or conflicting host port for {name}")
             ports.add(port)
+        schema_mgmt = service.get("schemaManagement")
+        if schema_mgmt is not None:
+            if not isinstance(schema_mgmt, dict):
+                raise ValueError(f"Invalid schemaManagement definition for {name}")
+            strategy = schema_mgmt.get("strategy")
+            if strategy not in (
+                "declarative-yaml",
+                "versioned-sql",
+                "application-managed",
+                "external",
+                None,
+            ):
+                raise ValueError(f"Invalid schema management strategy for {name}")
     done, active, result = set(), set(), []
 
     def visit(name):
