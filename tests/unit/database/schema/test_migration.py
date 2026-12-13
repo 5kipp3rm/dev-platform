@@ -1,5 +1,3 @@
-from pathlib import Path
-import pytest
 from database.schema.migration import generate_migration_files
 
 
