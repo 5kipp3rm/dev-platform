@@ -11,3 +11,12 @@ mount = "/var/lib/postgresql/data"
 POSTGRES_USER = "dev"
 POSTGRES_PASSWORD = "local-only"
 POSTGRES_DB = "dev"
+
+[tuning]
+max_connections = 100
+shared_buffers = "128MB"
+work_mem = "4MB"
+
+[backup]
+retention_days = 7
+schedule = "0 2 * * *"
