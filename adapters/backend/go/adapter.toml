@@ -2,3 +2,17 @@
 name = "go"
 type = "backend"
 api_version = 1
+
+[runtime]
+language = "go"
+version = "1.22"
+build_command = "go build -o bin/app main.go"
+run_command = "./bin/app"
+
+[health_check]
+endpoint = "/healthz"
+interval_seconds = 10
+
+[environment]
+PORT = "8080"
+GIN_MODE = "release"
