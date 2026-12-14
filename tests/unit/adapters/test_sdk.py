@@ -2,7 +2,11 @@
 
 import pytest
 from pathlib import Path
-from adapters.sdk import load_adapter, validate_adapter_schema, verify_runtime_compatibility
+from adapters.sdk import (
+    load_adapter,
+    validate_adapter_schema,
+    verify_runtime_compatibility,
+)
 
 
 def test_load_adapter_success(tmp_path):

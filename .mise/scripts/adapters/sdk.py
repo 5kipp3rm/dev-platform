@@ -30,11 +30,15 @@ def validate_adapter_schema(data: Dict[str, Any]) -> bool:
     return True
 
 
-def verify_runtime_compatibility(data: Dict[str, Any], environment: Dict[str, Any] | None = None) -> bool:
+def verify_runtime_compatibility(
+    data: Dict[str, Any], environment: Dict[str, Any] | None = None
+) -> bool:
     """Verify runtime compatibility of the adapter."""
     _ = environment or {}
     adapter_meta = data["adapter"]
     # Ensure api_version is supported (e.g. version 1)
     if adapter_meta.get("api_version") != 1:
-        raise ValueError(f"Unsupported adapter api_version: {adapter_meta.get('api_version')}")
+        raise ValueError(
+            f"Unsupported adapter api_version: {adapter_meta.get('api_version')}"
+        )
     return True
