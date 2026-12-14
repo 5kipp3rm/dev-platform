@@ -2,3 +2,17 @@
 name = "python"
 type = "backend"
 api_version = 1
+
+[runtime]
+language = "python"
+version = "3.12"
+build_command = "pip install -r requirements.txt"
+run_command = "uvicorn main:app --host 0.0.0.0 --port 8000"
+
+[health_check]
+endpoint = "/health"
+interval_seconds = 10
+
+[environment]
+PORT = "8000"
+PYTHONUNBUFFERED = "1"

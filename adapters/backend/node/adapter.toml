@@ -2,3 +2,17 @@
 name = "node"
 type = "backend"
 api_version = 1
+
+[runtime]
+language = "typescript"
+version = "20"
+build_command = "npm run build"
+run_command = "npm start"
+
+[health_check]
+endpoint = "/health"
+interval_seconds = 10
+
+[environment]
+PORT = "3000"
+NODE_ENV = "production"
