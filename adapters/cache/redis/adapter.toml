@@ -6,3 +6,9 @@ api_version = 1
 [container]
 image = "redis:7"
 port = 6379
+
+[tuning]
+maxmemory = "256mb"
+maxmemory_policy = "allkeys-lru"
+appendonly = true
+
