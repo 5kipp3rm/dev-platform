@@ -6,12 +6,13 @@ An enterprise-grade, modular local-development generator and mise-driven orchest
 
 ## 📋 Table of Contents
 1. [Overview & Features](#overview--features)
-2. [Directory Structure & Customization Options](#directory-structure--customization-options)
-3. [Installation & Step-by-Step Configuration](#installation--step-by-step-configuration)
-4. [Adding a New Service or Technology Adapter](#adding-a-new-service-or-technology-adapter)
-5. [Declarative Database Schema Management (Database Schema as Code)](#declarative-database-schema-management-database-schema-as-code)
-6. [Daily Operations & CLI Runbook](#daily-operations--cli-runbook)
-7. [Testing & Quality Assurance](#testing--quality-assurance)
+2. [Directory Structure Trees (Generator & Generated Project)](#directory-structure-trees-generator--generated-project)
+3. [Structure Selection Options & Customization](#structure-selection-options--customization)
+4. [Installation & Step-by-Step Configuration](#installation--step-by-step-configuration)
+5. [Adding a New Service or Technology Adapter](#adding-a-new-service-or-technology-adapter)
+6. [Declarative Database Schema Management (Database Schema as Code)](#declarative-database-schema-management-database-schema-as-code)
+7. [Daily Operations & CLI Runbook](#daily-operations--cli-runbook)
+8. [Testing & Quality Assurance](#testing--quality-assurance)
 
 ---
 
@@ -28,47 +29,91 @@ Dev Platform integrates state-of-the-art engineering patterns into a unified CLI
 
 ---
 
-## 2. Directory Structure & Customization Options
+## 2. Directory Structure Trees (Generator & Generated Project)
 
-The repository follows a clean, modular architecture where capabilities are organized by domain rather than monolithic files:
-
+### **A. Dev Platform Generator Repository Tree**
 ```text
 dev-platform/
-├── .mise/                          # Task definitions and orchestration scripts
+├── .github/                        # GitHub Actions CI/CD workflows & runner setup
+├── .mise/                          # Task runner configuration & Python operational scripts
 │   ├── config/                     # Tool version pins (tools.toml)
-│   ├── scripts/                    # Python operational modules
-│   │   ├── adapters/               # Adapter SDK & validation
-│   │   ├── database/               # Backup, restore, migrations, and schema management
-│   │   │   └── schema/             # Models, parser, validator, diff, safety, planner, introspection
-│   │   ├── lifecycle/              # Operation runner, daemon ownership, status, health
-│   │   ├── mobile/                 # Android & iOS SDK detection
-│   │   ├── project/                # Scaffolding, setup, and tool catalog
-│   │   ├── quality/                # Formatting, linting, typechecking, and review
-│   │   ├── security/               # Vulnerability scanning, SAST, secrets check, SBOM
-│   │   ├── services/               # Registry, planning, rendering, and lifecycle control
-│   │   └── system/                 # Runtime discovery, shell normalization, execution checks
-│   └── tasks/                      # TOML task fragments for mise
-├── adapters/                       # Technology catalog adapter definitions
-│   ├── backend/                    # Go, Node.js, Python adapter TOMLs
-│   ├── cache/                      # Redis adapter TOML
-│   ├── database/                   # PostgreSQL adapter TOML
-│   ├── messaging/                  # RabbitMQ, Kafka adapter TOMLs
-│   └── observability/              # Prometheus, Grafana adapter TOMLs
-├── infrastructure/                 # Compose, k3d, Helm, and Kubernetes manifests
-├── schemas/                        # JSON schemas (task, handoff, result, database v1 schema)
-├── tests/                          # Comprehensive pytest unit and integration test suites
+│   ├── scripts/                    # Core platform Python modules
+│   │   ├── adapters/               # Adapter SDK & schema/contract validation (sdk.py)
+│   │   ├── cluster/                # k3d cluster lifecycle (create, start, stop, destroy)
+│   │   ├── database/               # Database management (backup, restore, migrate, seed, verify)
+│   │   │   └── schema/             # Declarative DB Schema-as-Code (models, parser, validator, diff, safety, planner, introspection, execution, migration)
+│   │   ├── docker/                 # Container runtime context, installation & verification
+│   │   ├── frontend/               # Frontend build, deploy, verify
+│   │   ├── integrations/           # Third-party integration scaffolding & verification
+│   │   ├── lifecycle/              # Daemon ownership, operation runner, status, logs, repair
+│   │   ├── mobile/                 # Mobile toolchain detection & verification (android/, ios/)
+│   │   ├── networking/             # DNS, port allocation & routing configuration
+│   │   ├── project/                # Scaffolding wizard, configuration validation, tool catalog
+│   │   ├── quality/                # Formatting, linting, complexity, typechecking, code review
+│   │   ├── security/               # Vulnerability scanning, SAST, secrets scan, SBOM, IAC scan
+│   │   ├── services/               # Service registry, dependency planning, rendering, lifecycle
+│   │   ├── system/                 # Runtime auto-discovery, shell & path normalization
+│   │   └── testing/                # Test orchestration, coverage policies, health/integration checks
+│   └── tasks/                      # TOML task fragments for mise orchestration
+├── adapters/                       # Extensible Technology Catalog (TOML descriptors)
+│   ├── backend/                    # go/, node/, python/
+│   ├── cache/                      # redis/
+│   ├── database/                   # postgres/
+│   ├── messaging/                  # kafka/, rabbitmq/
+│   └── observability/              # grafana/, prometheus/
+├── infrastructure/                 # Infrastructure configuration & template generator
+│   ├── compose/                    # Docker Compose templates & compose.json
+│   ├── helm/                       # Helm chart values & component mapping
+│   ├── k3d/                        # k3d cluster specifications (cluster.json)
+│   └── kubernetes/                 # Raw Kubernetes resources (Deployments, StatefulSets, PVCs)
+├── schemas/                        # JSON Schemas (tasks, handoffs, agent results, database specs)
+├── tests/                          # Comprehensive Pytest unit & integration test suites
 ├── DEV-STORIES.md                  # Milestone user stories and agent task plan
-├── DEVELOPMENT-PLATFORM-GUIDE.md   # Detailed technical guide
+├── DEVELOPMENT-PLATFORM-GUIDE.md   # Detailed developer & operator guide
 └── README.md                       # This file
 ```
 
-### Customization Options
-- **Multi-Instance & Multi-Database**: You can scale or add multiple database, cache, or message broker instances by defining distinct service names in `services.json` or project configurations.
-- **Directory Layout**: Generated project structures can be customized via `setup.py` templates and configuration JSON files, allowing teams to tailor source code and infrastructure directories to their repository standards.
+### **B. Generated Project Output Tree**
+When a developer runs `python setup.py` or provisions via `config.json`, the output repository structure generated looks like this:
+```text
+my-generated-project/
+├── .mise/                          # Copied mise orchestration tasks and scripts
+├── .github/                        # Copied CI/CD workflow definitions
+├── adapters/                       # Copied technology catalog adapters
+├── infrastructure/                 # Rendered Docker Compose, k3d, Helm, and K8s manifests
+├── tests/                          # Rendered service unit and integration tests
+├── app/                            # Generated application source code
+│   ├── backend/                    # Selected backend starter (Go / Node.js / Python FastAPI)
+│   ├── frontend/                   # Selected frontend SPA (React / Vue / Vanilla Vite)
+│   └── mobile/                     # Selected mobile app (Expo / React Native)
+├── .local/                         # Runtime operational state (git-ignored: locks, ownership markers)
+├── reports/                        # JUnit test results, coverage XML, and security scan reports
+├── mise.toml                       # Project mise root configuration
+├── project.json                    # Serialized project configuration and feature selections
+├── services.json                   # Declarative service registry and dependency graph
+├── testing.json                    # Test coverage and quality gate policies
+├── pyproject.toml                  # Python linter, typechecker, and pytest configuration
+└── README.md                       # Project-specific usage guide
+```
 
 ---
 
-## 3. Installation & Step-by-Step Configuration
+## 3. Structure Selection Options & Customization
+
+When generating a new project via `python setup.py`, developers can choose from multiple architectural structure options:
+
+- **Backend Stack**: `none`, `python` (FastAPI), `node` (Express/TS), or `go` (Chi/Gin).
+- **Frontend Stack**: `none`, `react`, `vue`, or `vanilla` (Vite SPA).
+- **Mobile Stack**: `none`, `android`, `ios`, or `both` (Expo / React Native).
+- **Database**: `none` or `postgres` (with full schema-as-code and migration generation).
+- **Infrastructure Runtime**: `none`, `compose` (Docker Compose), or `k3d` (Kubernetes / Helm).
+- **Integrations**: `redis` (caching) and `mail` (Mailpit SMTP testing).
+- **Execution Environment**: Native host (`windows`, `macos`, `linux`) or `wsl` (WSL2 distributions).
+- **Container Runtime Provider**: `docker-desktop`, `docker-engine`, `colima`, `docker-desktop-wsl`, or `podman`.
+
+---
+
+## 4. Installation & Step-by-Step Configuration
 
 ### Prerequisites
 - Python 3.12+
@@ -121,7 +166,7 @@ dev-platform/
 
 ---
 
-## 4. Adding a New Service or Technology Adapter
+## 5. Adding a New Service or Technology Adapter
 
 The platform uses a versioned service registry (`services.json`) and extensible TOML adapter definitions under `adapters/`.
 
@@ -154,7 +199,7 @@ mise run service:remove -- analytics
 
 ---
 
-## 5. Declarative Database Schema Management (Database Schema as Code)
+## 6. Declarative Database Schema Management (Database Schema as Code)
 
 Milestone 9 brings robust declarative database schema management:
 - **YAML Schema Definitions**: Define tables, columns, constraints, and indexes in `schemas/`.
@@ -164,7 +209,7 @@ Milestone 9 brings robust declarative database schema management:
 
 ---
 
-## 6. Daily Operations & CLI Runbook
+## 7. Daily Operations & CLI Runbook
 
 Manage your local platform stack using `mise run`:
 - **Status & Health**:
@@ -195,7 +240,7 @@ Manage your local platform stack using `mise run`:
 
 ---
 
-## 7. Testing & Quality Assurance
+## 8. Testing & Quality Assurance
 
 Run the complete test suite (297+ unit and contract tests) using pytest:
 ```sh
