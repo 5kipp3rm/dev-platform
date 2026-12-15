@@ -23,6 +23,8 @@ BASE = dict(
 
 def test_valid():
     validate_project(BASE)
+    validate_project({**BASE, "directory_structure": "monorepo"})
+    validate_project({**BASE, "directory_structure": "domain-driven"})
 
 
 @pytest.mark.parametrize(
@@ -42,6 +44,7 @@ def test_valid():
         dict(execution="windows"),
         dict(wsl_distribution="Ubuntu"),
         dict(wsl_distribution=None),
+        dict(directory_structure="invalid"),
     ],
 )
 def test_invalid(changes):

@@ -10,6 +10,7 @@ OPTIONS = {
     "mobile": ("none", "android", "ios", "both"),
     "database": ("none", "postgres"),
     "runtime": ("none", "compose", "k3d"),
+    "directory_structure": ("standard", "monorepo", "domain-driven"),
 }
 
 
@@ -20,6 +21,8 @@ def validate_project(c, actual=False):
         "[a-z][a-z0-9-]{0,30}", c["name"]
     ):
         raise ValueError("Use lowercase project name, max 31 characters")
+    if "directory_structure" not in c:
+        c["directory_structure"] = "standard"
     for key, allowed in OPTIONS.items():
         if c.get(key) not in allowed:
             raise ValueError("Invalid " + key)
