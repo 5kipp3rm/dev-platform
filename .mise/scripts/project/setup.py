@@ -30,6 +30,24 @@ def write(root, name, content):
     p.write_text(content, encoding="utf-8")
 
 
+def get_paths(c):
+    ds = c.get("directory_structure", "standard")
+    if ds == "monorepo":
+        return {
+            "backend": "packages/backend",
+            "frontend": "packages/frontend",
+            "mobile": "packages/mobile",
+        }
+    elif ds == "domain-driven":
+        return {
+            "backend": "domains/core/backend",
+            "frontend": "domains/core/frontend",
+            "mobile": "domains/core/mobile",
+        }
+    else:
+        return {"backend": "backend", "frontend": "frontend", "mobile": "mobile"}
+
+
 def generate(root, c):
     validate_project(c)
     root.mkdir(parents=True, exist_ok=False)
@@ -48,6 +66,7 @@ def generate(root, c):
     services = {}
     manifests = []
     tilt = []
+    paths = get_paths(c)
 
     def service(name, image, port, host, build=None, env=None, volume=None):
         s = (
@@ -174,34 +193,35 @@ def generate(root, c):
     if c["mail"]:
         service("mail", "axllent/mailpit:v1.21", 8025, c["port"] + 2)
     if c["backend"] != "none":
+        bp = paths["backend"]
         if c["backend"] == "python":
             write(
                 root,
-                "backend/server.py",
+                f"{bp}/server.py",
                 'from http.server import BaseHTTPRequestHandler, HTTPServer\nclass Handler(BaseHTTPRequestHandler):\n def do_GET(self):\n  self.send_response(200); self.send_header("Content-Type","application/json"); self.end_headers(); self.wfile.write(b\'{"status":"ok"}\')\nHTTPServer(("0.0.0.0",8080),Handler).serve_forever()\n',
             )
             docker = 'FROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nCMD ["python","server.py"]\n'
         elif c["backend"] == "node":
             write(
                 root,
-                "backend/server.js",
+                f"{bp}/server.js",
                 "require('http').createServer((req,res)=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify({status:'ok'}))}).listen(8080,'0.0.0.0');\n",
             )
             docker = 'FROM node:22-alpine\nWORKDIR /app\nCOPY . .\nCMD ["node","server.js"]\n'
         else:
             write(
                 root,
-                "backend/main.go",
+                f"{bp}/main.go",
                 'package main\nimport ("net/http"; "fmt")\nfunc main(){http.HandleFunc("/",func(w http.ResponseWriter,r *http.Request){w.Header().Set("Content-Type","application/json");fmt.Fprint(w,`{"status":"ok"}`)});http.ListenAndServe(":8080",nil)}\n',
             )
             docker = 'FROM golang:1.24-alpine AS build\nWORKDIR /src\nCOPY . .\nRUN go build -o /server main.go\nFROM alpine:3.21\nCOPY --from=build /server /server\nCMD ["/server"]\n'
-        write(root, "backend/Dockerfile", docker)
+        write(root, f"{bp}/Dockerfile", docker)
         service(
             "backend",
             c["name"] + "-backend:dev",
             8080,
             c["port"],
-            "./backend",
+            f"./{bp}",
             (
                 {"DATABASE_URL": "postgresql://dev:local-only@postgres:5432/dev"}
                 if c["database"] == "postgres"
@@ -209,9 +229,10 @@ def generate(root, c):
             ),
         )
     if c["frontend"] != "none":
+        fp = paths["frontend"]
         write(
             root,
-            "frontend/package.json",
+            f"{fp}/package.json",
             json.dumps(
                 {
                     "private": True,
@@ -229,7 +250,7 @@ def generate(root, c):
         )
         write(
             root,
-            "frontend/index.html",
+            f"{fp}/index.html",
             '<html><body><div id="app"></div><script type="module" src="/src.js"></script></body></html>',
         )
         src = {
@@ -237,10 +258,10 @@ def generate(root, c):
             "vue": "import {createApp} from 'vue'; createApp({template:'<h1>Local development</h1>'}).mount('#app');",
             "vanilla": "document.getElementById('app').textContent='Local development';",
         }[c["frontend"]]
-        write(root, "frontend/src.js", src)
+        write(root, f"{fp}/src.js", src)
         write(
             root,
-            "frontend/Dockerfile",
+            f"{fp}/Dockerfile",
             'FROM node:22-alpine\nWORKDIR /app\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD ["npm","run","dev"]\n',
         )
         service(
@@ -248,12 +269,13 @@ def generate(root, c):
             c["name"] + "-frontend:dev",
             5173,
             c["port"] + 1,
-            "./frontend",
+            f"./{fp}",
         )
     if c["mobile"] != "none":
+        mp = paths["mobile"]
         write(
             root,
-            "mobile/package.json",
+            f"{mp}/package.json",
             json.dumps(
                 {
                     "private": True,
@@ -269,12 +291,12 @@ def generate(root, c):
         )
         write(
             root,
-            "mobile/App.js",
+            f"{mp}/App.js",
             "import React from 'react'; import {Text,View} from 'react-native'; export default function App(){return <View style={{padding:60}}><Text>Local mobile development</Text></View>}\n",
         )
         write(
             root,
-            "mobile/app.json",
+            f"{mp}/app.json",
             json.dumps(
                 {
                     "expo": {

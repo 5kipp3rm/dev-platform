@@ -100,8 +100,12 @@ my-generated-project/
 
 ## 3. Structure Selection Options & Customization
 
-When generating a new project via `python setup.py`, developers can choose from multiple architectural structure options:
+When generating a new project via `python setup.py` or JSON configuration, developers can choose from multiple architectural structure options:
 
+- **Directory Structure Layout (`directory_structure`)**:
+  - **`standard` (Default)**: Organizes services at the root level (`backend/`, `frontend/`, `mobile/`).
+  - **`monorepo`**: Organizes services into workspace packages (`packages/backend/`, `packages/frontend/`, `packages/mobile/`).
+  - **`domain-driven`**: Organizes services into vertical business slices (`domains/core/backend/`, `domains/core/frontend/`, `domains/core/mobile/`).
 - **Backend Stack**: `none`, `python` (FastAPI), `node` (Express/TS), or `go` (Chi/Gin).
 - **Frontend Stack**: `none`, `react`, `vue`, or `vanilla` (Vite SPA).
 - **Mobile Stack**: `none`, `android`, `ios`, or `both` (Expo / React Native).
