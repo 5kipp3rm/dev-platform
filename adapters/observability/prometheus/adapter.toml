@@ -1,0 +1,10 @@
+[adapter]
+name = "prometheus"
+type = "observability"
+api_version = 1
+
+[container]
+image = "prom/prometheus:v2.45.0"
+port = 9090
+[container.environment]
+PROMETHEUS_CONFIG_PATH = "/etc/prometheus/prometheus.yml"
