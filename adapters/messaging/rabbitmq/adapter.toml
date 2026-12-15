@@ -1,0 +1,11 @@
+[adapter]
+name = "rabbitmq"
+type = "messaging"
+api_version = 1
+
+[container]
+image = "rabbitmq:3-management"
+port = 5672
+[container.environment]
+RABBITMQ_DEFAULT_USER = "dev"
+RABBITMQ_DEFAULT_PASS = "local-only"
