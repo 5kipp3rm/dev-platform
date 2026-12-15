@@ -1,6 +1,5 @@
 """Contract tests for all technology catalog adapters."""
 
-import pytest
 from pathlib import Path
 from adapters.sdk import load_adapter, verify_runtime_compatibility
 
