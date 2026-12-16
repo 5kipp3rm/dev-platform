@@ -10,14 +10,33 @@ sys.path.insert(
 from common import *
 
 if "postgres" in services():
-    db(
-        "psql",
-        "-U",
-        "dev",
-        "-d",
-        "dev",
-        "-v",
-        "ON_ERROR_STOP=1",
-        "-c",
-        "CREATE TABLE IF NOT EXISTS local_smoke (id integer PRIMARY KEY)",
-    )
+    migrations_dir = R / "database" / "migrations"
+    executed_any = False
+    if migrations_dir.exists():
+        for sql_file in sorted(migrations_dir.glob("**/*_migration.sql")):
+            print(f"Applying migration: {sql_file.name}")
+            sql_content = sql_file.read_text(encoding="utf-8")
+            db(
+                "psql",
+                "-U",
+                "dev",
+                "-d",
+                "dev",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-c",
+                sql_content,
+            )
+            executed_any = True
+    if not executed_any:
+        db(
+            "psql",
+            "-U",
+            "dev",
+            "-d",
+            "dev",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-c",
+            "CREATE TABLE IF NOT EXISTS local_smoke (id integer PRIMARY KEY)",
+        )
