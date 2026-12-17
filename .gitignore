@@ -41,3 +41,5 @@ __pycache__/
 .pytest_cache/
 .coverage
 bash.exe.stackdump
+DEV-STORIES.md
+
