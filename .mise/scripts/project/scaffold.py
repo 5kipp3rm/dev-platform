@@ -32,7 +32,9 @@ def install(root):
         "DEVELOPMENT-PLATFORM-GUIDE.md",
         "RUNNER-SETUP.md",
     ):
-        shutil.copy2(SOURCE / name, root / name)
+        src_file = SOURCE / name
+        if src_file.exists():
+            shutil.copy2(src_file, root / name)
 
 
 def infrastructure(root, c, compose, manifests, tilt):
