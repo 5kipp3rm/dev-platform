@@ -125,7 +125,11 @@ When generating a new project via `python setup.py` or JSON configuration, devel
 - Container runtime (Docker Desktop, Docker Engine, Colima, or Podman)
 
 ### Step-by-Step Setup
-1. **Clone and Trust Repository**:
+1. **One-Line Install (Recommended)**:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/5kipp3rm/dev-platform/main/install.sh | sh
+   ```
+2. **Manual Clone & Setup**:
    ```sh
    git clone https://github.com/5kipp3rm/dev-platform.git
    cd dev-platform
