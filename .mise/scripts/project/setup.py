@@ -16,12 +16,17 @@ def choose(label, options, default=0):
     print("\n" + label)
     for i, x in enumerate(options, 1):
         print(f"  {i}. {x}")
-    while True:
-        s = input(f"Selection [{default + 1}]: ").strip()
-        if not s:
-            return options[default]
-        if s.isdigit() and 1 <= int(s) <= len(options):
-            return options[int(s) - 1]
+    try:
+        while True:
+            s = input(f"Selection [{default + 1}]: ").strip()
+            if not s:
+                return options[default]
+            if s.isdigit() and 1 <= int(s) <= len(options):
+                return options[int(s) - 1]
+    except (EOFError, KeyboardInterrupt):
+        selected = options[default]
+        print(f"Non-interactive session detected; using default: {selected}")
+        return selected
 
 
 def write(root, name, content):
