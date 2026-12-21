@@ -46,7 +46,6 @@ fi
 echo "=================================================="
 echo "  Installation Complete!"
 echo "=================================================="
-echo "To create a new project, run:"
-echo "  cd $INSTALL_DIR"
-echo "  python setup.py"
-echo "=================================================="
+echo "Launching project setup wizard..."
+python3 setup.py
+
