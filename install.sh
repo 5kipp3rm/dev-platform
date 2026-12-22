@@ -43,10 +43,13 @@ else
   echo "Warning: mise command not found in PATH. Please install mise manually from https://mise.jdx.dev"
 fi
 
+# Re-open stdin from terminal for interactive prompts if available
+if [ -e /dev/tty ]; then
+  exec < /dev/tty
+fi
+
 echo "=================================================="
 echo "  Installation Complete!"
 echo "=================================================="
-echo "To create your new project interactively, run:"
-echo "  cd $INSTALL_DIR"
-echo "  python setup.py"
-echo "=================================================="
+echo "Launching project setup wizard..."
+python3 setup.py
